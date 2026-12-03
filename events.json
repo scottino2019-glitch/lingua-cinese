@@ -1,12 +1,21 @@
 [
    {
   "id": 1,
-  "date": "2026-10-06",
-  "title": "TV",
-  "description": "Nuovi VIdeo",
-  "category": "video",
-  "link":  "https://lingua-cinese.vercel.app/tv-cinese.html"  
-}
+  "date": "2026-12-03",
+  "title": "Manhua",
+  "description": "Nuovi dialoghi",
+  "category": "audio",
+  "link":  "https://lingua-cinese.vercel.app/manhua.html"  
+},
+   {
+  "id": 2,
+  "date": "2026-12-03",
+  "title": "Dialoghi",
+  "description": "Nuovi dialoghi",
+  "category": "audio",
+  "link":  "https://lingua-cinese.vercel.app/whatsapp.html"  
+},
+   
 ]
 
 
