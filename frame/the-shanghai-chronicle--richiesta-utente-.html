@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Gazzetta del Panda</title>
+</head>
+<body>
+<!-- VINTAGE NEWSPAPER LAYOUT - GENERATED WITH VINTAGE NEWSPAPER STUDIO -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bad+Script&family=Caveat:wght@400;700&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Liu+Jian+Mao+Cao&family=Long+Cang&family=Ma+Shan+Zheng&family=Marck+Script&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Rye&family=Special+Elite&family=UnifrakturMaguntia&family=Yuji+Syuku&family=Zhi+Mang+Xing&display=swap');
+
+  /* Il foglio di giornale */
+  .giornale-realistico {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #f4edd9;
+    color: #111111;
+    border: 1px solid #d3c7a3;
+    box-shadow: 5px 5px 0px #d3c7a3;
+  }
+
+  /* La testata */
+  .testata-giornale {
+    text-align: center;
+    border-bottom: 8px double #111111;
+    border-top: 3px solid #111111;
+    padding: 20px 0;
+    margin-bottom: 35px;
+  }
+  .testata-giornale h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 2.8rem;
+    color: #111111;
+    margin: 0;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .testata-meta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    word-spacing: 5px;
+    margin-top: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  /* GRIGLIA GIORNALE */
+  .griglia-giornale {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+  }
+
+  @media (max-width: 900px) {
+    .griglia-giornale { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .griglia-giornale { grid-template-columns: 1fr; }
+  }
+
+  /* STILE TRAFILETTI */
+  .pezzo {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #111111;
+  }
+
+  .pezzo.principale {
+    grid-column: span 2;
+    border-right: 1px solid #111111;
+    padding-right: 25px;
+  }
+
+  .pezzo.boxato {
+    background-color: #ebe2c7;
+    border: 3px double #111111;
+    padding: 15px;
+  }
+
+  .titolo-pezzo {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+  }
+  .principale .titolo-pezzo {
+    font-size: 2.2rem;
+  }
+
+  /* Carattere orientali/cirillico */
+  .cina-carattere {
+    font-family: 'Zhi Mang Xing', cursive;
+    font-size: 2.8rem;
+    float: left;
+    margin: 0 15px 5px 0;
+    line-height: 0.8;
+    color: #8c1d1d;
+  }
+
+  ruby rt {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    font-weight: bold;
+    color: #444444;
+    text-transform: uppercase;
+  }
+
+  .testo-pezzo {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0;
+  }
+  
+  .principale .testo-pezzo::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    float: left;
+    line-height: 0.8;
+    margin-right: 8px;
+    font-weight: 900;
+  }
+</style>
+
+<!-- STRUTTURA DEL GIORNALE -->
+<div class="giornale-realistico">
+  <div class="testata-giornale">
+    <h1>La Gazzetta del Panda</h1>
+    <div class="testata-meta">ANNO I - N. 1 — DICEMBRE 2026</div>
+  </div>
+
+  <div class="griglia-giornale">
+    <!-- ARTICOLO PRINCIPALE -->
+    <article class="pezzo principale" style=" grid-column: span 3;">
+      <h2 class="titolo-pezzo" style="font-family: 'Playfair Display', serif;">Buon Natale in cinese si dice Shèngdàn kuàilè</h2>
+      <h3 style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; margin-bottom: 10px;">Una mela serena per la vigilia</h3>
+      <p class="testo-pezzo" style="font-family: 'Playfair Display', serif;">
+        Il 24 dicembre in Cina si regala spesso una mela, perché 苹果 (píngguǒ) comincia con lo stesso suono di 平安 (píng'ān), pace e serenità.<br/><br/>Augurio da copiare:
+圣诞快乐！
+Pinyin: Shèngdàn kuàilè
+Traduzione: Buon Natale!<br/><br/>Parole nuove:
+苹果 — píngguǒ — mela
+平安 — píng'ān — pace, serenità
+快乐 — kuàilè — felice, allegro
+      </p>
+    </article>
+
+    <!-- ARTICOLO CON CARATTERE CALLIGRAFICO -->
+    <article class="pezzo">
+      <h2 class="titolo-pezzo" style="font-family: 'Playfair Display', serif;">A Shanghai il mercatino tedesco è sul Bund</h2>
+      
+      <div class="cina-carattere" style="font-family: 'Zhi Mang Xing', cursive; color: #8c1d1d;">
+        <ruby>上海<rt>Shànghǎi</rt></ruby>
+      </div>
+      
+      <p class="testo-pezzo" style="font-family: 'Playfair Display', serif;">
+        Fino al 27 dicembre, il mercatino di Waitanyuan riempie la strada pedonale con più di 45 casette di legno. La neve artificiale cade ogni mezz'ora.<br/><br/>Frase semplice:
+我想去上海看雪。
+Pinyin: Wǒ xiǎng qù Shànghǎi kàn xuě.
+Traduzione: Voglio andare a Shanghai a vedere la neve.
+      </p>
+    </article>
+
+    <!-- FOTO D'EPOCA CON DICITURA -->
+    <article class="pezzo">
+      <h2 class="titolo-pezzo" style="font-family: 'Playfair Display', serif;">Shanghai si veste di festa</h2>
+      
+      <div style="margin-bottom: 8px; border: 1px solid #111; padding: 4px; background: #fff;">
+        <img src="https://images.unsplash.com/photo-1532572204213-a43b97556045?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4MDc1Mjd8MHwxfHNlYXJjaHwyOXx8U2hhbmdoYWl8ZW58MHx8fHwxNzk3MjU3NzI1fDA&ixlib=rb-4.1.0&q=85" alt="Shanghai si veste di festa" style="width: 100%; height: auto; display: block; filter: none;" />
+        <div style="font-size: 0.75rem; font-style: italic; margin-top: 4px; text-align: center;">Il Bund di Shanghai nel periodo di Natale.</div>
+      </div>
+      <p class="testo-pezzo" style="font-family: 'Playfair Display', serif;">
+        
+      </p>
+    </article>
+
+    <!-- BOX NOTIZIA / TABÙ -->
+    <article class="pezzo boxato" style=" grid-column: span 2;">
+      <h2 class="titolo-pezzo" style="font-size: 1.2rem; color: #8c1d1d; font-family: 'Playfair Display', serif;">Il piccolo panda legge un libro</h2>
+      
+      <div class="cina-carattere" style="font-size: 2.2rem; float: none; display: block; margin: 5px 0;">
+        <ruby>小熊猫<rt>Xiǎoxióngmāo</rt></ruby>
+      </div>
+      <p class="testo-pezzo" style="font-size: 0.88rem; line-height: 1.4; font-family: 'Playfair Display', serif;">
+        一只小熊猫在家里看书。书里有很多汉字。小熊猫说：中文很有趣！它看得很开心。<br/><br/>Pinyin: Yì zhī xiǎoxióngmāo zài jiā lǐ kàn shū. Shū lǐ yǒu hěn duō Hànzì. Xiǎoxióngmāo shuō: Zhōngwén hěn yǒuqù! Tā kàn de hěn kāixīn.<br/><br/>Traduzione: Un piccolo panda a casa legge un libro. Nel libro ci sono molti caratteri cinesi. Il piccolo panda dice: il cinese è molto divertente! Legge molto contento.
+      </p>
+    </article>
+
+    <!-- ARTICOLO CON CARATTERE CALLIGRAFICO -->
+    <article class="pezzo" style=" grid-column: span 2;">
+      <h2 class="titolo-pezzo" style="font-family: 'Playfair Display', serif;">Contiamo fino a dieci</h2>
+      
+      <div class="cina-carattere" style="font-family: 'Zhi Mang Xing', cursive; color: #8c1d1d;">
+        <ruby>数字<rt>shùzì</rt></ruby>
+      </div>
+      
+      <p class="testo-pezzo" style="font-family: 'Playfair Display', serif;">
+        一二三，拍拍手。
+四五六，点点头。
+七八九，笑一笑。
+十个朋友，一起走！<br/><br/>Pinyin:
+Yī èr sān, pāi pāi shǒu.
+Sì wǔ liù, diǎn diǎn tóu.
+Qī bā jiǔ, xiào yi xiào.
+Shí gè péngyou, yìqǐ zǒu!<br/><br/>Traduzione:
+Uno, due, tre, battiamo le mani.
+Quattro, cinque, sei, annuiamo con la testa.
+Sette, otto, nove, facciamo un sorriso.
+Dieci amici, camminiamo insieme!
+      </p>
+    </article>
+
+    <!-- ARTICOLO CON CARATTERE CALLIGRAFICO -->
+    <article class="pezzo" style=" grid-column: span 2;">
+      <h2 class="titolo-pezzo" style="font-family: 'Playfair Display', serif;">Neve</h2>
+      
+      <div class="cina-carattere" style="font-family: 'Zhi Mang Xing', cursive; color: #8c1d1d;">
+        <ruby>雪<rt>xuě</rt></ruby>
+      </div>
+      
+      <p class="testo-pezzo" style="font-family: 'Playfair Display', serif;">
+        雪 significa neve.<br/><br/>Esempio: 我想去上海看雪。
+Pinyin: Wǒ xiǎng qù Shànghǎi kàn xuě.
+Traduzione: Voglio andare a Shanghai a vedere la neve.
+      </p>
+    </article>
+
+    <!-- ARTICOLO CON CARATTERE CALLIGRAFICO -->
+    <article class="pezzo">
+      <h2 class="titolo-pezzo" style="font-family: 'Playfair Display', serif;">Una mela di pace</h2>
+      
+      <div class="cina-carattere" style="font-family: 'Zhi Mang Xing', cursive; color: #8c1d1d;">
+        <ruby>苹果<rt>píngguǒ</rt></ruby>
+      </div>
+      
+      <p class="testo-pezzo" style="font-family: 'Playfair Display', serif;">
+        苹果 significa mela. Il suo suono ricorda 平安 (píng'ān), pace e serenità: per questo la mela è un regalo della vigilia di Natale.<br/><br/>圣诞快乐！
+Pinyin: Shèngdàn kuàilè!
+Traduzione: Buon Natale!
+      </p>
+    </article>
+
+  </div>
+</div>
+<!-- CORREZIONI RESPONSIVE -->
+<style>
+*{box-sizing:border-box!important}
+html,body{margin:0!important;padding:0!important}
+.giornale-realistico{max-width:100%!important;width:100%!important;margin:0!important;padding:20px!important}
+.griglia-giornale{display:grid!important;grid-template-columns:1fr 1fr!important;gap:25px!important}
+.griglia-giornale>.pezzo{grid-column:auto!important;min-width:0!important}
+.griglia-giornale>.pezzo.principale{grid-column:1/-1!important;border-right:0!important;padding-right:0!important}
+.testo-pezzo{font-size:1rem!important;line-height:1.55!important;text-align:left!important;hyphens:auto!important}
+ruby rt{font-size:.7rem!important}
+.giornale-realistico img{width:100%!important;height:auto!important;display:block!important}
+.giornale-realistico p:empty{display:none!important}
+@media (max-width:900px){.griglia-giornale{grid-template-columns:1fr 1fr!important}.griglia-giornale>.pezzo{grid-column:auto!important}.griglia-giornale>.pezzo.principale{grid-column:1/-1!important;border-right:0!important;padding-right:0!important}}
+@media (max-width:600px){.giornale-realistico{padding:16px!important}.griglia-giornale{grid-template-columns:1fr!important;gap:20px!important}.griglia-giornale>.pezzo,.griglia-giornale>.pezzo.principale{grid-column:auto!important}.testata-giornale h1{font-size:2rem!important}.principale .titolo-pezzo{font-size:1.7rem!important}}
+</style>
+
+<style>.griglia-giornale>.pezzo:has(img) p.testo-pezzo{display:none!important}</style>
+</body>
+</html>
