@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="it">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed di lingua cinese</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Sfondo trasparente per far vedere la filigrana del sito principale */
+      background: transparent;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #b91c1c; /* Rosso scuro */
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: rgba(185, 28, 28, 0.2); /* Linea rossa tenue */
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-left: auto;
+    }
+
+    .timeline-content {
+      width: 45%;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 5px solid #b91c1c; /* Tocco orientale */
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(185, 28, 28, 0.2);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid #b91c1c; /* Rosso invece di blu */
+      z-index: 1;
+      box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.1);
+    }
+
+    .event-date {
+      display: inline-block;
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .event-title {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .event-description {
+      color: #666;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .category-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Tutte le tue categorie originali con colori armonizzati */
+    .category-esercizi { background: #fee2e2; color: #b91c1c; }
+    .category-giochi { background: #fef9c3; color: #a16207; }
+    .category-video { background: #ff7675; color: #ffffff; }
+    .category-vocabolario { background: #dcfce7; color: #15803d; }
+    .category-grammatica { background: #74b9ff; color: #ffffff; }
+    .category-app { background: #fd79a8; color: #ffffff; }
+    .category-pdf { background: #fab1a0; color: #ffffff; }
+    .category-flashcards { background: #81ecec; color: #008b8b; }
+    .category-generale { background: #dfe6e9; color: #2d3436; }
+   .category-libri { background: #64F2C7; color: #F063F2; }
+   .category-audio { background: #53D90D; color: #F31EA1; }
+   .category-social { background: #F34E90; color: #ffffff; }
+    .category-notizie { background: #fde68a; color: #92400e; }
+    .category-curiosita { background: #bfdbfe; color: #1e40af; }
+    .category-filastrocche { background: #fbcfe8; color: #9d174d; }
+    .category-telegiornale { background: #fecaca; color: #991b1b; }
+    .event-image { width: 100%; border-radius: 10px; margin-bottom: 15px; display: block; }
+
+    .event-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(185, 28, 28, 0.2);
+    }
+
+    .event-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.3);
+    }
+
+    /* Classi speciali per stati caricamento/errore */
+    .empty-state {
+      text-align: center;
+      color: #b91c1c;
+      font-size: 1.2rem;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 2px dashed #b91c1c;
+    }
+
+    .empty-state p { margin-bottom: 15px; }
+
+    .loading {
+      text-align: center;
+      color: #b91c1c;
+      font-size: 1.2rem;
+      padding: 40px;
+    }
+
+    .error {
+      text-align: center;
+      color: white;
+      background: #b91c1c;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before { left: 30px; }
+      .timeline-dot { left: 30px; }
+      .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 60px;
+      }
+      .timeline-content {
+        width: 100%;
+        margin-left: 0 !important;
+      }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <div class="container">
+   <h1>🐼 Feed di lingua cinese</h1>
+   <div id="loading" class="loading">
+    ⏳ Caricamento notizie...
+   </div>
+   <div id="error" class="error" style="display:none;">
+    ❌ Errore nel caricamento. Verifica che il file events.json sia presente e scritto correttamente.
+   </div>
+   <div id="emptyState" class="empty-state" style="display:none;">
+    <p>📭 Nessuna notizia presente</p>
+    <p>Aggiungi notizie nel file events.json</p>
+   </div>
+   <div id="timeline" class="timeline" style="display:none;"></div>
+  </div>
+  <script>
+    async function loadEvents() {
+      const loadingEl = document.getElementById('loading');
+      const errorEl = document.getElementById('error');
+      const timelineEl = document.getElementById('timeline');
+      const emptyStateEl = document.getElementById('emptyState');
+
+      try {
+        // Carica il file JSON
+        const response = await fetch('events.json');
+
+        if (!response.ok) {
+          throw new Error('File non trovato');
+        }
+
+        const events = await response.json();
+
+        loadingEl.style.display = 'none';
+
+        if (events.length === 0) {
+          emptyStateEl.style.display = 'block';
+          return;
+        }
+
+        // Ordina gli eventi per data (dal più recente al più vecchio)
+        events.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        // Mostra la timeline
+        timelineEl.style.display = 'block';
+
+        // Genera HTML per ogni evento
+        events.forEach(event => {
+          const item = document.createElement('div');
+          item.className = 'timeline-item';
+
+          const formattedDate = new Date(event.date + 'T00:00:00').toLocaleDateString('it-IT', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+
+          const isExternal = /^https?:\/\//i.test(event.link || '');
+          const linkButton = event.link ? `<a href="${escapeHtml(event.link)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''} class="event-link">🔗 Leggi la notizia</a>` : '';
+          const imageHtml = event.image ? `<img src="${escapeHtml(event.image)}" alt="" class="event-image" loading="lazy">` : '';
+          const category = getCategoryLabel(event.category) ? event.category : 'generale';
+
+          item.innerHTML = `
+            <div class="timeline-content">
+              ${imageHtml}
+              <span class="event-date">${formattedDate}</span>
+              <h3 class="event-title">${escapeHtml(event.title)}</h3>
+              <p class="event-description">${escapeHtml(event.description)}</p>
+              <span class="category-badge category-${category}">${getCategoryLabel(category)}</span>
+              ${linkButton}
+            </div>
+            <div class="timeline-dot"></div>
+          `;
+
+          timelineEl.appendChild(item);
+        });
+
+      } catch (error) {
+        console.error('Errore:', error);
+        loadingEl.style.display = 'none';
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function getCategoryLabel(category) {
+      const labels = {
+        'esercizi': '📝 Esercizi',
+        'giochi': '🎮 Giochi',
+        'video': '🎬 Video',
+        'vocabolario': '📖 Vocabolario',
+        'grammatica': '✍️ Grammatica',
+        'pdf': '📗 Pdf',
+        'app': '📱 App',
+        'flashcards': '🎴 Flashcards',
+         'generale': '🀄 Generale',
+        'libri': '📚 Libri',
+        'audio': '🎧 Audio',
+       'social': '👥 Social',
+        'notizie': '📰 Notizie',
+        'curiosita': '🔎 Curiosità',
+        'filastrocche': '🎵 Filastrocche',
+        'telegiornale': '📺 Telegiornale di Lampo'
+      };
+      return labels[category] || category;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Carica gli eventi quando la pagina è pronta
+    loadEvents();
+  </script>
+</body>
+</html>

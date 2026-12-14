@@ -1,21 +1,26 @@
 [
-   {
-  "id": 1,
-  "date": "2026-12-03",
-  "title": "Manhua",
-  "description": "Nuovi dialoghi",
-  "category": "audio",
-  "link":  "https://lingua-cinese.vercel.app/manhua.html"  
-},
-   {
-  "id": 2,
-  "date": "2026-12-03",
-  "title": "Dialoghi",
-  "description": "Nuovi dialoghi",
-  "category": "audio",
-  "link":  "https://lingua-cinese.vercel.app/whatsapp.html"  
-}
-   
+  {
+    "id": 1,
+    "date": "2026-12-03",
+    "title": "Manhua",
+    "description": "Nuovi dialoghi",
+    "category": "audio",
+    "link": "https://lingua-cinese.vercel.app/manhua.html"
+  },
+  {
+    "id": 2,
+    "date": "2026-12-03",
+    "title": "Dialoghi",
+    "description": "Nuovi dialoghi",
+    "category": "audio",
+    "link": "https://lingua-cinese.vercel.app/whatsapp.html"
+  },
+  {
+    "id": 3,
+    "date": "2026-12-14",
+    "title": "I panda dei Qinling e la prima neve",
+    "description": "I panda giocano e si rotolano nella prima neve. 熊猫在雪里玩。",
+    "category": "notizie",
+    "link": "feed/panda-qinling-neve.html"
+  }
 ]
-
-
