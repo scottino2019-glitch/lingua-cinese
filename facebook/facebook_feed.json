@@ -1,24 +1,24 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-11-05T16:57:10.920Z",
+  "updatedAt": "2026-12-15T10:38:06.620Z",
   "profile": {
-    "name": "✧・゚:* 𝓛𝓲𝓷𝓰𝓾𝓪 𝓒𝓲𝓷𝓮𝓼𝓮 *:・゚✧",
+    "name": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
     "category": "Video, reel, foto",
     "isVerified": true,
-    "avatarUrl": "./profilo.webp",
-    "coverUrl": "./image.jpg",
+    "avatarUrl": "./avatar-panda.webp",
+    "coverUrl": "./cartolina.png",
     "friendsCount": "1 amici",
     "mutualFriendsCount": "142 amici in comune",
     "telegramUrl": "https://t.me/linguacinese2000",
     "intro": {
       "bio": "🇨🇳 Grammatica, vocaboli, curiosità, radicali, video e tanto altro per imparare divertendosi la lingua cinese",
       "work": "Alla scoperta della cultura e della lingua CInese",
-      "education": "Scuola di LIngua Cinese",
+      "education": "Scuola di Lingua Cinese",
       "livesIn": "Cina",
       "fromLocation": "Da Italia",
       "relationshipStatus": "In una relazione",
       "joinedDate": "Iscritto a Facebook da Maggio 2012",
-      "website": "https://lingua-cinese.vercel.app/blog,html",
+      "website": "https://lingua-cinese.vercel.app/blog.html",
       "followersCount": "12,450 persone seguono questo profilo"
     },
     "featuredPhotos": []
@@ -33,89 +33,27 @@
   ],
   "notifications": [
     {
-      "id": "n-1793897777881",
+      "id": "n-1791395530815",
       "avatar": "./profilo.webp",
       "title": "Lingua Cinese",
-      "text": "Iscriviti alla news letter",
+      "text": " Ha pubblicato una nuova foto \"otto\"",
       "timestamp": "Adesso",
       "isUnread": true
     }
   ],
   "posts": [
     {
-      "id": "post-1793897705754",
-      "authorName": "✧・゚:* 𝓛𝓲𝓷𝓰𝓾𝓪 𝓒𝓲𝓷𝓮𝓼𝓮 *:・゚✧",
-      "authorAvatar": "./profilo.webp",
-      "isVerified": true,
-      "timestamp": "Ora",
-      "privacy": "public",
-      "isPinned": false,
-      "type": "image",
-      "content": "",
-      "imageUrls": [
-        "./domande.jpg"
-      ],
-      "images": [
-        "./domande.jpg"
-      ],
-      "isEmbedIframe": false,
-      "reactions": {
-        "like": 1,
-        "love": 0,
-        "care": 0,
-        "haha": 0,
-        "wow": 0,
-        "sad": 0,
-        "angry": 0
-      },
-      "sharesCount": 0,
-      "comments": [],
-      "imageUrl": "./domande.jpg",
-      "mediaUrl": "./domande.jpg"
-    },
-    {
-      "id": "post-1793897644515",
-      "authorName": "✧・゚:* 𝓛𝓲𝓷𝓰𝓾𝓪 𝓒𝓲𝓷𝓮𝓼𝓮 *:・゚✧",
-      "authorAvatar": "./profilo.webp",
-      "isVerified": true,
-      "timestamp": "Ora",
-      "privacy": "public",
-      "isPinned": false,
-      "type": "image",
-      "content": "",
-      "imageUrls": [
-        "./wodei.jpg"
-      ],
-      "images": [
-        "./wodei.jpg"
-      ],
-      "isEmbedIframe": false,
-      "reactions": {
-        "like": 1,
-        "love": 0,
-        "care": 0,
-        "haha": 0,
-        "wow": 0,
-        "sad": 0,
-        "angry": 0
-      },
-      "sharesCount": 0,
-      "comments": [],
-      "imageUrl": "./wodei.jpg",
-      "mediaUrl": "./wodei.jpg"
-    },
-    {
-      "id": "post-1793897163112",
-      "authorName": "✧・゚:* 𝓛𝓲𝓷𝓰𝓾𝓪 𝓒𝓲𝓷𝓮𝓼𝓮 *:・゚✧",
+      "id": "post-1797330848832",
+      "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
       "authorAvatar": "./profilo.webp",
       "isVerified": true,
       "timestamp": "Ora",
       "privacy": "public",
       "isPinned": false,
       "type": "video",
-      "content": "Start learning Chinese with 100 simple and useful characters!\n\nIn this video, you'll learn:\n\nChinese characters and Pinyin pronunciation\n\nEnglish meanings\n\nTraditional and Simplified Chinese\n\nStep-by-step handwriting practice",
-      "videoUrl": "https://www.youtube.com/embed/67dLIgx87kw",
-      "isEmbedIframe": true,
+      "content": "Benvenuti! 🐼⚡\nIl nostro piccolo panda ha iniziato a studiare il cinese e Lampo è qui per aiutarlo. Una parola alla volta, senza fretta e con tanti sorrisi: imparare può essere davvero divertente!\n\n我们一起学习中文！\nWǒmen yìqǐ xuéxí Zhōngwén!\nImpariamo il cinese insieme!",
+      "videoUrl": "panda-studia-cinese.mp4",
+      "isEmbedIframe": false,
       "reactions": {
         "like": 1,
         "love": 0,
@@ -129,17 +67,65 @@
       "comments": []
     },
     {
-      "id": "post-1793897042659",
-      "authorName": "✧・゚:* 𝓛𝓲𝓷𝓰𝓾𝓪 𝓒𝓲𝓷𝓮𝓼𝓮 *:・゚✧",
+      "id": "post-1797330807787",
+      "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
       "authorAvatar": "./profilo.webp",
       "isVerified": true,
       "timestamp": "Ora",
       "privacy": "public",
       "isPinned": false,
       "type": "video",
-      "content": "\nIn this video, you’ll learn 30 common body parts in Chinese with Chinese characters, Pinyin, English meanings, and practical example sentences. This lesson is designed to help beginner Chinese learners build useful vocabulary and understand how these words are used in everyday Chinese.\n\nYou’ll learn words for:\n头 — tóu — head\n头发 — tóufa — hair\n脸 — liǎn — face\n眼睛 — yǎnjing — eyes \n....\nEach word comes with practical Chinese example sentences to help you remember the vocabulary and use it in real-life situations.",
-      "videoUrl": "https://www.youtube.com/embed/OvIhzQKveHI",
-      "isEmbedIframe": true,
+      "content": "Filastrocche col panda 🐼🎵\nOggi il piccolo panda ci saluta, beve una tazza di tè e apre un libro. Ascolta la filastrocca e prova a ripeterla con lui: è breve, dolce e facile da ricordare!\n\n小熊猫，爱学习。\nXiǎo xióngmāo, ài xuéxí.\nPiccolo panda, ama studiare.",
+      "videoUrl": "filastrocca-panda.mp4",
+      "isEmbedIframe": false,
+      "reactions": {
+        "like": 1,
+        "love": 0,
+        "care": 0,
+        "haha": 0,
+        "wow": 0,
+        "sad": 0,
+        "angry": 0
+      },
+      "sharesCount": 0,
+      "comments": []
+    },
+    {
+      "id": "post-1797330760539",
+      "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
+      "authorAvatar": "./profilo.webp",
+      "isVerified": true,
+      "timestamp": "Ora",
+      "privacy": "public",
+      "isPinned": false,
+      "type": "video",
+      "content": "Contiamo insieme fino a dieci! 🐼🔢\nBattiamo le mani, annuiamo con la testa e facciamo un bel sorriso. Con questa piccola filastrocca imparare i numeri in cinese diventa un gioco.\n\n一二三，拍拍手。\nYī èr sān, pāi pāi shǒu.\nUno, due, tre, battiamo le mani.",
+      "videoUrl": "filastrocca-numeri.mp4",
+      "isEmbedIframe": false,
+      "reactions": {
+        "like": 1,
+        "love": 0,
+        "care": 0,
+        "haha": 0,
+        "wow": 0,
+        "sad": 0,
+        "angry": 0
+      },
+      "sharesCount": 0,
+      "comments": []
+    },
+    {
+      "id": "post-1797330692530",
+      "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
+      "authorAvatar": "./profilo.webp",
+      "isVerified": true,
+      "timestamp": "Ora",
+      "privacy": "public",
+      "isPinned": false,
+      "type": "video",
+      "content": "Telegiornale del panda 🐼❄️\nSui monti Qinling è arrivata la prima neve e i panda non hanno perso tempo: corrono, saltano e si rotolano felici. Guarda il piccolo video e impara una frase in cinese!\n\n熊猫在雪里玩。\nXióngmāo zài xuě lǐ wán.\nI panda giocano nella neve.",
+      "videoUrl": "panda-neve.mp4",
+      "isEmbedIframe": false,
       "reactions": {
         "like": 1,
         "love": 0,
