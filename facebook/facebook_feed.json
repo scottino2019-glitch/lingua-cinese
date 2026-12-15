@@ -7,12 +7,12 @@
     "isVerified": true,
     "avatarUrl": "./avatar-panda.webp",
     "coverUrl": "./cartolina.png",
-    "friendsCount": "1 amici",
+    "friendsCount": "1 amico",
     "mutualFriendsCount": "142 amici in comune",
     "telegramUrl": "https://t.me/linguacinese2000",
     "intro": {
       "bio": "🇨🇳 Grammatica, vocaboli, curiosità, radicali, video e tanto altro per imparare divertendosi la lingua cinese",
-      "work": "Alla scoperta della cultura e della lingua CInese",
+      "work": "Alla scoperta della cultura e della lingua Cinese",
       "education": "Scuola di Lingua Cinese",
       "livesIn": "Cina",
       "fromLocation": "Da Italia",
@@ -34,7 +34,7 @@
   "notifications": [
     {
       "id": "n-1791395530815",
-      "avatar": "./profilo.webp",
+      "avatar": "./avatar-panda.webp",
       "title": "Lingua Cinese",
       "text": " Ha pubblicato una nuova foto \"otto\"",
       "timestamp": "Adesso",
@@ -45,7 +45,7 @@
     {
       "id": "post-1797330848832",
       "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
-      "authorAvatar": "./profilo.webp",
+      "authorAvatar": "./avatar-panda.webp",
       "isVerified": true,
       "timestamp": "Ora",
       "privacy": "public",
@@ -69,7 +69,7 @@
     {
       "id": "post-1797330807787",
       "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
-      "authorAvatar": "./profilo.webp",
+      "authorAvatar": "./avatar-panda.webp",
       "isVerified": true,
       "timestamp": "Ora",
       "privacy": "public",
@@ -93,7 +93,7 @@
     {
       "id": "post-1797330760539",
       "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
-      "authorAvatar": "./profilo.webp",
+      "authorAvatar": "./avatar-panda.webp",
       "isVerified": true,
       "timestamp": "Ora",
       "privacy": "public",
@@ -117,7 +117,7 @@
     {
       "id": "post-1797330692530",
       "authorName": "𝕷𝖎𝖓𝖌𝖚𝖆 𝕮𝖎𝖓𝖊𝖘𝖊",
-      "authorAvatar": "./profilo.webp",
+      "authorAvatar": "./avatar-panda.webp",
       "isVerified": true,
       "timestamp": "Ora",
       "privacy": "public",
