@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bingo ideogramma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#dde3d8; --bg2:#cfd8c9; --panel:#f1eee3; --panel2:#e7e2d2;
+    --ink:#2f3634; --muted:#5d6862; --line:#b9bfa9;
+    --jade:#3e7563; --jade-deep:#2f5c4e; --terra:#b35a36; --terra-deep:#93482a;
+    --gold:#b98a2f; --cell:#f6f3e8; --cell-hover:#ece5cf;
+    --found:#3e7563; --found-ink:#f4f1e4; --chip:#e9e4d2; --chip-ink:#33302a;
+    --sel:#b35a36; --sel-ink:#fdf6ea; --danger:#a63d2f;
+    --shadow:0 8px 22px rgba(47,54,52,.14); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#242b2a; --bg2:#1e2423; --panel:#303836; --panel2:#39413f;
+      --ink:#e8e3d3; --muted:#b3b8ab; --line:#4c5652;
+      --jade:#6fae97; --jade-deep:#8fc4ad; --terra:#d18a5f; --terra-deep:#e2a37a;
+      --gold:#d3ab5e; --cell:#37403e; --cell-hover:#424d4a;
+      --found:#3e7563; --found-ink:#f4f1e4; --chip:#3d4643; --chip-ink:#ece7d8;
+      --sel:#b35a36; --sel-ink:#fdf6ea; --danger:#e08a76;
+      --shadow:0 8px 22px rgba(0,0,0,.32);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;display:flex;
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;
+  }
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* Guscio compatto: tutto il gioco sta in una schermata, anche in un frame.
+     Se lo spazio si stringe, cartella e lista si restringono: niente scroll. */
+  .wrap{
+    flex:1;min-width:0;width:100%;max-width:1180px;margin:auto;
+    height:min(100dvh,840px);
+    padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;flex-direction:column;gap:8px;
+  }
+
+  /* ---------- barra titolo ---------- */
+  .topbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:44px}
+  .panda{flex:0 0 auto;width:42px;height:42px}
+  h1{font-size:clamp(1.12rem,4.6vw,1.65rem);line-height:1.05;margin:0;font-weight:900;
+     letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  h1 .hanzi{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--terra)}
+  .top-actions{margin-left:auto;flex:0 0 auto;display:flex;gap:8px}
+  .toolbtn{
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;
+    padding:8px 12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;min-height:2.6rem;
+  }
+  .toolbtn:hover{background:var(--cell-hover)}
+  .toolbtn svg{width:18px;height:18px;flex:0 0 auto}
+
+  /* ---------- barra cartella ---------- */
+  .toolbar{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+  .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;color:var(--ink);border-radius:9px;
+    padding:7px 13px;font-weight:800;line-height:1.15;min-height:2.5rem;white-space:nowrap}
+  .seg button small{font-weight:600;color:var(--muted);font-size:.78rem;margin-left:6px}
+  .seg button[aria-pressed="true"]{background:var(--jade);color:var(--found-ink)}
+  .seg button[aria-pressed="true"] small{color:#dfe9dc}
+  .toolbar .btn{margin-left:auto}
+  .btn{
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;
+    padding:9px 15px;font-weight:800;display:inline-flex;align-items:center;gap:8px;min-height:2.65rem;
+  }
+  .btn:hover{background:var(--cell-hover)}
+  .btn.primary{background:var(--terra);border-color:var(--terra-deep);color:var(--sel-ink)}
+  .btn.primary:hover{background:var(--terra-deep)}
+  .btn.jade{background:var(--jade);border-color:var(--jade-deep);color:var(--found-ink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+
+  /* ---------- andamento ---------- */
+  .stats{
+    flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:6px 10px;display:flex;align-items:center;gap:6px 15px;flex-wrap:nowrap;overflow:hidden;
+  }
+  .stat{display:flex;align-items:baseline;gap:6px;font-weight:700;white-space:nowrap}
+  .stat .v{font-size:1.18rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+  .stat .k{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+  .stat.timer .v{color:var(--jade-deep)}
+  .stat.timer.low .v{color:var(--danger)}
+  .stat.timer.penalty .v{animation:penalty .6s ease}
+  @keyframes penalty{0%{transform:scale(1)}35%{transform:scale(1.25);color:var(--danger)}100%{transform:scale(1)}}
+  .stats .spacer{flex:1}
+  .iconbtn{
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;
+    padding:7px 11px;font-weight:800;display:inline-flex;align-items:center;gap:6px;
+    min-height:2.5rem;white-space:nowrap;flex:0 0 auto;
+  }
+  .iconbtn svg{width:18px;height:18px;flex:0 0 auto}
+  .iconbtn:disabled{opacity:.45;cursor:not-allowed}
+
+  .feedback{
+    flex:0 0 auto;min-height:2.75rem;display:flex;align-items:center;gap:10px;
+    background:var(--panel);border:1px dashed var(--line);border-radius:13px;
+    padding:6px 13px;font-size:1rem;line-height:1.3;
+  }
+  .feedback .big-hanzi{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.5rem;line-height:1;color:var(--terra)}
+  .feedback .big-pinyin{font-weight:900;font-size:1.15rem;color:var(--jade-deep)}
+  .feedback.good{border-style:solid;border-color:var(--jade)}
+  .feedback.bad{border-style:solid;border-color:var(--danger)}
+  .feedback .speak{margin-left:auto;min-height:2.35rem;padding:5px 11px}
+
+  /* ---------- tavola: cartella + lista sempre visibili insieme ---------- */
+  #veil-wrap{flex:1;min-height:0;position:relative;display:flex}
+  .board{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:8px}
+  .card-panel,.tray-panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:10px 12px;min-height:0;
+    display:flex;flex-direction:column;
+  }
+  .card-panel{flex:1.02}
+  .tray-panel{flex:1.14}
+  .board.s3 .card-panel{flex:1}
+  .board.s3 .tray-panel{flex:.98}
+  .board.s5 .card-panel{flex:.98}
+  .board.s5 .tray-panel{flex:1.28}
+  @media (min-width:861px){
+    .board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+      grid-template-rows:minmax(0,1fr);gap:14px}
+  }
+  @media (min-width:600px) and (max-height:560px){
+    .board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+      grid-template-rows:minmax(0,1fr);gap:10px}
+    .topbar{min-height:36px}.panda{width:34px;height:34px}
+    .feedback{min-height:2.35rem;font-size:.92rem}
+    .tray-note{display:none}
+  }
+  .panel-head{flex:0 0 auto;display:flex;align-items:baseline;gap:9px;margin-bottom:8px;overflow:hidden}
+  .panel-head h2{margin:0;font-size:1.06rem;font-weight:900;white-space:nowrap}
+  .panel-head .hint{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .panel-head .progress{margin-left:auto;font-weight:800;color:var(--jade-deep);
+    font-size:.9rem;text-align:right;white-space:nowrap}
+
+  .grid{flex:1;min-height:0;display:grid;gap:7px}
+  .grid.s3{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+  .grid.s4{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+  .grid.s5{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:5px}
+  .cell{
+    border:2px solid var(--line);background:var(--cell);color:var(--ink);border-radius:12px;
+    padding:3px 2px;min-height:0;min-width:0;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .cell:hover{background:var(--cell-hover)}
+  .cell .py{font-weight:800;font-size:clamp(.8rem,min(3.6vw,2.8vh),1.3rem);line-height:1.12;
+    word-break:break-word;text-align:center}
+  .grid.s5 .cell .py{font-size:clamp(.72rem,min(3vw,2.6vh),1.05rem)}
+  .cell .it{color:var(--muted);font-size:clamp(.68rem,min(2.6vw,2.2vh),.88rem);line-height:1.12;text-align:center}
+  .grid.s5 .cell .it{display:none}
+  .cell.selected{border-color:var(--sel);background:var(--sel);color:var(--sel-ink);transform:scale(1.04)}
+  .cell.selected .it{color:#f3ddc9}
+  .cell.found{background:var(--found);border-color:var(--jade-deep);color:var(--found-ink)}
+  .cell.found .hz{font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:clamp(1.05rem,min(5vw,3.6vh),2rem);line-height:1.08}
+  .grid.s5 .cell.found .hz{font-size:clamp(.95rem,min(4vw,3.4vh),1.5rem)}
+  .cell.found .hz.long{font-size:clamp(.85rem,min(3.9vw,2.8vh),1.45rem);white-space:nowrap}
+  .cell.found .py{font-size:clamp(.72rem,min(2.6vw,2.2vh),.98rem);font-weight:700;opacity:.92}
+  .cell.found .it{color:#d9e6d8}
+  .cell.free{background:var(--gold);border-color:var(--gold);color:#3a2f16}
+  .cell.free svg{height:78%;max-height:74px;width:auto}
+  .cell.hint-flash,.chip.hint-flash{animation:hintflash 1s ease 2}
+  @keyframes hintflash{0%,100%{box-shadow:0 0 0 0 rgba(185,138,47,0)}50%{box-shadow:0 0 0 5px var(--gold)}}
+  .cell.shake,.chip.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+  .cell.just-found{animation:foundpop .45s ease}
+  @keyframes foundpop{0%{transform:scale(.9)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+  .tray{flex:1;min-height:0;display:grid;gap:7px;align-content:stretch;
+    grid-template-columns:repeat(auto-fill,minmax(54px,1fr));grid-auto-rows:1fr}
+  .board.s3 .tray{grid-template-columns:repeat(3,1fr)}
+  .board.s5 .tray{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+  @media (min-width:861px){
+    .tray{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+    .board.s5 .tray{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
+  }
+  .chip{
+    border:2px solid var(--line);background:var(--chip);color:var(--chip-ink);border-radius:12px;
+    padding:2px 4px;min-width:0;min-height:0;overflow:hidden;
+    font-family:"Noto Serif SC",serif;font-weight:900;line-height:1.05;
+    font-size:clamp(1rem,min(5.2vw,3vh),1.7rem);
+    transition:background .15s,border-color .15s,opacity .25s,transform .15s;
+  }
+  .chip{white-space:nowrap}
+  .chip.long{font-size:clamp(.8rem,min(3.9vw,2.35vh),1.22rem)}
+  .chip:hover{border-color:var(--jade)}
+  .chip.selected{background:var(--sel);border-color:var(--terra-deep);color:var(--sel-ink);transform:scale(1.07)}
+  .chip.used{opacity:.22;text-decoration:line-through;pointer-events:none}
+  .tray-note{flex:0 0 auto;color:var(--muted);font-size:.84rem;margin:8px 0 0;line-height:1.3}
+
+  .bingo-banner{
+    display:none;position:absolute;top:10px;left:12px;right:12px;margin:0 auto;max-width:520px;
+    z-index:20;border-radius:var(--radius);padding:13px 16px;text-align:center;pointer-events:none;
+    background:var(--jade);color:var(--found-ink);box-shadow:var(--shadow);
+  }
+  .bingo-banner.show{display:block;animation:pop .45s ease}
+  .bingo-banner .word{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:900;letter-spacing:.14em;line-height:1}
+  .bingo-banner p{margin:5px 0 0;font-size:1rem}
+  @keyframes pop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+
+  .paused-veil{position:relative}
+  .paused-veil .veil{
+    display:none;position:absolute;inset:0;z-index:25;border-radius:var(--radius);
+    background:color-mix(in srgb,var(--panel) 74%,transparent);backdrop-filter:blur(5px);
+    align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px;
+  }
+  .paused-veil.is-paused .veil{display:flex}
+  .veil .big{font-size:1.6rem;font-weight:900}
+
+  /* ---------- pannelli a comparsa: regole, opzioni, fine partita ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+    background:rgba(38,44,42,.55);padding:16px 12px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),16px);
+  }
+  .overlay.show{display:flex}
+  .sheet{
+    background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);max-width:640px;width:100%;padding:22px;
+    max-height:calc(100dvh - 32px);overflow-y:auto;
+  }
+  .sheet h2{margin:0 0 4px;font-size:clamp(1.55rem,6vw,2.2rem);font-weight:900;line-height:1.1}
+  .sheet h2 .hanzi{font-family:"Noto Serif SC",serif;color:var(--terra)}
+  .sheet .lead{color:var(--muted);font-size:1.02rem;margin:6px 0 14px;line-height:1.45}
+  .sheet .lead strong{color:var(--ink)}
+  .sheet .note{color:var(--muted);font-size:.95rem;line-height:1.5;margin:14px 0 0}
+  .how{display:grid;gap:9px;margin:14px 0 4px}
+  .how div{background:var(--panel2);border:1px solid var(--line);border-radius:13px;
+    padding:9px 13px;font-size:.98rem;line-height:1.38}
+  .how b{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:1rem}
+  .how .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;
+    border-radius:50%;background:var(--jade);color:var(--found-ink);font-weight:900;font-size:.95rem}
+  .ctl{margin:16px 0}
+  .ctl label,.ctl .lab{display:block;font-weight:700;font-size:.86rem;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+  select{font:inherit;font-weight:700;color:var(--ink);background:var(--panel2);width:100%;
+    border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:2.9rem}
+  .ctl .switch{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)}
+  .switch{display:flex;align-items:center;gap:10px;font-weight:700;padding:6px 2px;cursor:pointer;min-height:2.9rem}
+  .switch input{width:22px;height:22px;accent-color:var(--jade);flex:0 0 auto;cursor:pointer}
+  .stars{font-size:2rem;letter-spacing:.18em;color:var(--gold);line-height:1;margin:4px 0 10px}
+  .stars .off{opacity:.28}
+  .score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+  @media (max-width:520px){ .score-grid{grid-template-columns:repeat(2,1fr)} }
+  .score-grid div{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}
+  .score-grid .v{font-size:1.4rem;font-weight:900;font-variant-numeric:tabular-nums}
+  .score-grid .k{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .sheet-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+  .recap{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  .recap h3{margin:0 0 4px;font-size:1.15rem}
+  .recap p{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+  .recap-row{display:grid;grid-template-columns:5.2rem 1fr 1fr auto;gap:10px;align-items:center;
+    padding:8px 4px;border-bottom:1px dashed var(--line)}
+  .recap-row .hz{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.35rem}
+  .recap-row .py{font-weight:800;color:var(--jade-deep)}
+  .recap-row .it{color:var(--muted)}
+  .recap-row .speak{min-height:2.5rem;padding:6px 11px}
+  @media (max-width:480px){
+    .recap-row{grid-template-columns:4.4rem 1fr auto}
+    .recap-row .it{grid-column:2}
+    .recap-row .speak{grid-row:1/3;grid-column:3}
+  }
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);z-index:90;pointer-events:none;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+    background:var(--jade);color:var(--found-ink);border-radius:999px;
+    padding:13px 24px;font-weight:900;font-size:1.15rem;letter-spacing:.04em;text-align:center;
+    box-shadow:var(--shadow);opacity:0;transition:opacity .25s,transform .25s;max-width:92vw;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .confetti{position:fixed;top:-14px;z-index:80;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(108vh) rotate(680deg);opacity:.15}}
+
+  /* ---------- telefono ---------- */
+  @media (max-width:680px){
+    .wrap{padding:7px 9px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:6px}
+    .topbar{min-height:40px;gap:8px}
+    .panda{width:30px;height:30px}
+    h1{font-size:.92rem;letter-spacing:-.02em}
+    h1 .hanzi{display:none}
+    .top-actions{gap:6px}
+    .toolbtn{padding:6px 7px;min-height:2.45rem;font-size:.88rem;gap:5px}
+    .toolbtn svg{width:15px;height:15px}
+    .seg button{padding:6px 11px;min-height:2.4rem}
+    .seg button small{display:none}
+    .btn{padding:7px 13px;min-height:2.5rem}
+    .btn-label{display:none}
+    .stats{gap:5px 9px;padding:5px 8px}
+    .stat{gap:4px}
+    .stat .v{font-size:1.05rem}
+    .stat .k{font-size:.64rem;letter-spacing:.02em}
+    .iconbtn{padding:6px 8px;min-height:2.4rem}
+    .feedback{font-size:.94rem;padding:6px 11px;min-height:3.05rem;line-height:1.28}
+    .tray-note{font-size:.8rem;margin-top:6px}
+    .card-panel,.tray-panel{padding:9px 10px}
+    .panel-head{margin-bottom:7px}
+    .panel-head h2{font-size:1rem}
+    .tray-panel .hint{display:none}
+    .sheet{padding:16px 17px}
+  }
+  @media (max-width:380px){
+    .stat.score .k{display:none}
+    .toolbtn{padding:6px 7px}
+    .seg button{padding:6px 9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <svg class="panda" viewBox="0 0 100 100" role="img" aria-label="Un panda sorridente">
+      <circle cx="24" cy="24" r="15" fill="#3a3f3d"/>
+      <circle cx="76" cy="24" r="15" fill="#3a3f3d"/>
+      <ellipse cx="50" cy="54" rx="38" ry="35" fill="#f4f1e4" stroke="#3a3f3d" stroke-width="3"/>
+      <ellipse cx="35" cy="50" rx="9" ry="12" fill="#3a3f3d" transform="rotate(-18 35 50)"/>
+      <ellipse cx="65" cy="50" rx="9" ry="12" fill="#3a3f3d" transform="rotate(18 65 50)"/>
+      <circle cx="36" cy="49" r="3.4" fill="#f4f1e4"/>
+      <circle cx="64" cy="49" r="3.4" fill="#f4f1e4"/>
+      <ellipse cx="50" cy="64" rx="5.5" ry="4" fill="#3a3f3d"/>
+      <path d="M50 68 q0 6 -7 6 M50 68 q0 6 7 6" fill="none" stroke="#3a3f3d" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="25" cy="66" r="5" fill="#d8a184" opacity=".75"/>
+      <circle cx="75" cy="66" r="5" fill="#d8a184" opacity=".75"/>
+    </svg>
+    <h1>Bingo ideogramma <span class="hanzi">汉字宾果</span></h1>
+    <div class="top-actions">
+      <button type="button" class="toolbtn" id="rules-btn" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.8-1.1 1.7"/><path d="M12 17.2h.01" stroke-width="3"/></svg>
+        Regole
+      </button>
+      <button type="button" class="toolbtn" id="options-btn" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+        Opzioni
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar" aria-label="Dimensione della cartella e nuova partita">
+    <div class="seg" role="group" aria-label="Dimensione della cartella" id="level-seg">
+      <button type="button" data-level="3" aria-pressed="false">3 × 3<small>Facile · 1:30</small></button>
+      <button type="button" data-level="4" aria-pressed="true">4 × 4<small>Medio · 2:30</small></button>
+      <button type="button" data-level="5" aria-pressed="false">5 × 5<small>Sfida · 4:00</small></button>
+    </div>
+    <button type="button" class="btn primary" id="new-game">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      Nuova<span class="btn-label">&nbsp;cartella</span>
+    </button>
+  </div>
+
+  <div class="stats" aria-label="Andamento della partita">
+    <div class="stat timer" id="stat-timer"><span class="k">Tempo</span><span class="v" id="time-v">2:30</span></div>
+    <div class="stat"><span class="k">Trovati</span><span class="v" id="found-v">0/16</span></div>
+    <div class="stat score"><span class="k">Punti</span><span class="v" id="score-v">0</span></div>
+    <div class="spacer"></div>
+    <button type="button" class="iconbtn" id="hint-btn" aria-label="Chiedi un aiuto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="btn-label">Aiuto</span><span>(<span id="hints-v">3</span>)</span>
+    </button>
+    <button type="button" class="iconbtn" id="pause-btn" aria-pressed="false" aria-label="Pausa o riprendi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+      <span class="btn-label" id="pause-label">Pausa</span>
+    </button>
+  </div>
+
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+
+  <div class="paused-veil" id="veil-wrap">
+    <div class="bingo-banner" id="bingo-banner" role="status">
+      <div class="word">BINGO!</div>
+      <p id="bingo-text"></p>
+    </div>
+    <div class="board s4" id="board">
+      <section class="card-panel" aria-label="Cartella del bingo in pinyin">
+        <div class="panel-head">
+          <h2>La tua cartella</h2>
+          <span class="hint">in pinyin</span>
+          <span class="progress" id="line-progress"></span>
+        </div>
+        <div class="grid s4" id="grid"></div>
+      </section>
+
+      <section class="tray-panel" aria-label="Lista degli ideogrammi">
+        <div class="panel-head">
+          <h2>Ideogrammi</h2>
+          <span class="hint">trova quello giusto</span>
+        </div>
+        <div class="tray" id="tray"></div>
+        <p class="tray-note" id="tray-note"></p>
+      </section>
+    </div>
+    <div class="veil" aria-hidden="true">
+      <div class="big">Partita in pausa</div>
+      <p style="margin:0;color:var(--muted)">Il tempo è fermo. Respira, poi riprendi.</p>
+      <button type="button" class="btn jade" id="resume-btn">Riprendi a giocare</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="rules-overlay" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+  <div class="sheet">
+    <h2 id="rules-title">Come si gioca <span class="hanzi">汉字宾果</span></h2>
+    <p class="lead">La cartella è scritta in <strong>pinyin</strong>, la lista è in <strong>ideogrammi</strong>.
+    Abbina ogni ideogramma alla sua casella e completa una linea prima che scada il tempo: <strong>Bingo!</strong></p>
+    <div class="how">
+      <div><b><span class="n">1</span>Tocca una casella</b>Scegli una casella della cartella: dentro c’è il pinyin, per esempio <em>xuéxiào</em>.</div>
+      <div><b><span class="n">2</span>Trova l’ideogramma</b>Cercalo nella lista, per esempio <span style="font-family:'Noto Serif SC',serif;font-weight:900">学校</span>, e toccalo. Se è giusto, la casella si colora. Puoi anche fare il contrario: prima l’ideogramma, poi la casella.</div>
+      <div><b><span class="n">3</span>Fai Bingo a tempo</b>Completa una riga, una colonna o una diagonale, poi continua fino alla cartella piena. Occhio: un errore costa 5 secondi!</div>
+    </div>
+    <p class="note">Cartelle 3 × 3 (1:30), 4 × 4 (2:30) e 5 × 5 (4:00), con vocaboli HSK 1 e pinyin con i toni.
+    Nelle cartelle più grandi la lista contiene anche qualche ideogramma intruso che non sta sulla cartella.
+    Nella 5 × 5 la casella centrale col panda è libera, come nel bingo classico.
+    A fine partita trovi il ripasso dei vocaboli — ideogrammi, pinyin e italiano in parti divise — da ascoltare e copiare.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="rules-close">Ho capito, giochiamo!</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="options-overlay" role="dialog" aria-modal="true" aria-labelledby="options-title">
+  <div class="sheet">
+    <h2 id="options-title">Opzioni</h2>
+    <div class="ctl">
+      <label for="theme">Tema dei vocaboli</label>
+      <select id="theme">
+        <option value="tutti">Tutti i vocaboli HSK 1</option>
+        <option value="persone">Persone e famiglia</option>
+        <option value="tempo">Numeri e tempo</option>
+        <option value="cose">Cibo, casa e cose</option>
+        <option value="azioni">Azioni e qualità</option>
+      </select>
+      <p class="note">Cambiare tema crea subito una nuova cartella.</p>
+    </div>
+    <div class="ctl">
+      <span class="lab">Aiuto in cartella</span>
+      <label class="switch"><input type="checkbox" id="show-meaning"> Mostra anche l’italiano nelle caselle</label>
+    </div>
+    <div class="ctl">
+      <span class="lab">Suoni del gioco</span>
+      <button type="button" class="btn" id="sound-btn" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span id="sound-label">Suoni sì</span>
+      </button>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="options-close">Fatto</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-hidden="true"></div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <h2 id="sheet-title"></h2>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <p class="lead" id="sheet-lead"></p>
+    <div class="score-grid">
+      <div><div class="v" id="s-time">–</div><div class="k">Tempo usato</div></div>
+      <div><div class="v" id="s-found">–</div><div class="k">Trovati</div></div>
+      <div><div class="v" id="s-errors">–</div><div class="k">Errori</div></div>
+      <div><div class="v" id="s-score">–</div><div class="k">Punti</div></div>
+    </div>
+    <div class="sheet-actions" id="sheet-actions"></div>
+    <div class="recap">
+      <h3>Ripasso dei vocaboli</h3>
+      <p>Prima gli ideogrammi, poi il pinyin, poi l’italiano. Tocca l’altoparlante per ascoltare la pronuncia.</p>
+      <div id="recap-rows"></div>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="copy-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-label">Copia i vocaboli a parti divise</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* [ideogramma, pinyin, italiano, tema] */
+  var WORDS = [
+    ["我","wǒ","io","persone"],["你","nǐ","tu","persone"],["他","tā","lui","persone"],
+    ["她","tā","lei","persone"],["我们","wǒmen","noi","persone"],["你们","nǐmen","voi","persone"],
+    ["朋友","péngyou","amico / amica","persone"],["老师","lǎoshī","insegnante","persone"],
+    ["学生","xuésheng","studente","persone"],["同学","tóngxué","compagno di classe","persone"],
+    ["爸爸","bàba","papà","persone"],["妈妈","māma","mamma","persone"],
+    ["儿子","érzi","figlio","persone"],["女儿","nǚ'ér","figlia","persone"],
+    ["人","rén","persona","persone"],["先生","xiānsheng","signore","persone"],
+    ["小姐","xiǎojiě","signorina","persone"],["医生","yīshēng","medico","persone"],
+    ["猫","māo","gatto","persone"],["狗","gǒu","cane","persone"],
+
+    ["一","yī","uno","tempo"],["二","èr","due","tempo"],["三","sān","tre","tempo"],
+    ["四","sì","quattro","tempo"],["五","wǔ","cinque","tempo"],["六","liù","sei","tempo"],
+    ["七","qī","sette","tempo"],["八","bā","otto","tempo"],["九","jiǔ","nove","tempo"],
+    ["十","shí","dieci","tempo"],["今天","jīntiān","oggi","tempo"],["明天","míngtiān","domani","tempo"],
+    ["昨天","zuótiān","ieri","tempo"],["现在","xiànzài","ora, adesso","tempo"],
+    ["上午","shàngwǔ","mattina","tempo"],["中午","zhōngwǔ","mezzogiorno","tempo"],
+    ["下午","xiàwǔ","pomeriggio","tempo"],["年","nián","anno","tempo"],["月","yuè","mese","tempo"],
+    ["日","rì","giorno","tempo"],["星期","xīngqī","settimana","tempo"],["点","diǎn","ora (in punto)","tempo"],
+    ["分钟","fēnzhōng","minuto","tempo"],["时候","shíhou","momento","tempo"],
+
+    ["水","shuǐ","acqua","cose"],["茶","chá","tè","cose"],["米饭","mǐfàn","riso cotto","cose"],
+    ["菜","cài","verdura / piatto","cose"],["苹果","píngguǒ","mela","cose"],["水果","shuǐguǒ","frutta","cose"],
+    ["杯子","bēizi","bicchiere, tazza","cose"],["饭馆","fànguǎn","ristorante","cose"],
+    ["商店","shāngdiàn","negozio","cose"],["钱","qián","denaro","cose"],["家","jiā","casa","cose"],
+    ["学校","xuéxiào","scuola","cose"],["中国","Zhōngguó","Cina","cose"],["北京","Běijīng","Pechino","cose"],
+    ["医院","yīyuàn","ospedale","cose"],["书","shū","libro","cose"],["汉语","Hànyǔ","lingua cinese","cose"],
+    ["字","zì","carattere, ideogramma","cose"],["名字","míngzi","nome","cose"],["电脑","diànnǎo","computer","cose"],
+    ["电视","diànshì","televisione","cose"],["电影","diànyǐng","film","cose"],["天气","tiānqì","tempo (meteo)","cose"],
+    ["雨","yǔ","pioggia","cose"],["桌子","zhuōzi","tavolo","cose"],["椅子","yǐzi","sedia","cose"],
+    ["衣服","yīfu","vestiti","cose"],["飞机","fēijī","aereo","cose"],["出租车","chūzūchē","taxi","cose"],
+    ["东西","dōngxi","cosa, oggetto","cose"],["上","shàng","sopra","cose"],["下","xià","sotto","cose"],
+    ["里","lǐ","dentro","cose"],["前面","qiánmiàn","davanti","cose"],["后面","hòumiàn","dietro","cose"],
+
+    ["吃","chī","mangiare","azioni"],["喝","hē","bere","azioni"],["买","mǎi","comprare","azioni"],
+    ["看","kàn","guardare","azioni"],["看见","kànjiàn","vedere","azioni"],["听","tīng","ascoltare","azioni"],
+    ["说","shuō","parlare, dire","azioni"],["说话","shuōhuà","parlare","azioni"],["读","dú","leggere","azioni"],
+    ["写","xiě","scrivere","azioni"],["学习","xuéxí","studiare","azioni"],["工作","gōngzuò","lavorare","azioni"],
+    ["睡觉","shuìjiào","dormire","azioni"],["起床","qǐchuáng","alzarsi dal letto","azioni"],
+    ["去","qù","andare","azioni"],["来","lái","venire","azioni"],["回","huí","tornare","azioni"],
+    ["爱","ài","amare","azioni"],["喜欢","xǐhuan","piacere","azioni"],["想","xiǎng","volere, pensare","azioni"],
+    ["知道","zhīdào","sapere","azioni"],["认识","rènshi","conoscere","azioni"],["叫","jiào","chiamarsi","azioni"],
+    ["住","zhù","abitare","azioni"],["坐","zuò","sedersi","azioni"],["开","kāi","aprire","azioni"],
+    ["打电话","dǎ diànhuà","telefonare","azioni"],["是","shì","essere","azioni"],["有","yǒu","avere","azioni"],
+    ["在","zài","stare, trovarsi","azioni"],["会","huì","saper fare","azioni"],["能","néng","potere","azioni"],
+    ["大","dà","grande","azioni"],["小","xiǎo","piccolo","azioni"],["好","hǎo","buono, bene","azioni"],
+    ["多","duō","molto","azioni"],["少","shǎo","poco","azioni"],["热","rè","caldo","azioni"],
+    ["冷","lěng","freddo","azioni"],["高兴","gāoxìng","contento","azioni"],["漂亮","piàoliang","bello / bella","azioni"],
+    ["谢谢","xièxie","grazie","azioni"],["再见","zàijiàn","arrivederci","azioni"],["请","qǐng","prego, per favore","azioni"],
+    ["对不起","duìbuqǐ","scusa","azioni"],["没关系","méi guānxi","non importa","azioni"]
+  ].map(function(w){ return {hz:w[0], py:w[1], it:w[2], cat:w[3]}; });
+
+  var LEVELS = {
+    3:{seconds:90,  distractors:0, hints:3, name:"Facile"},
+    4:{seconds:150, distractors:4, hints:3, name:"Medio"},
+    5:{seconds:240, distractors:6, hints:3, name:"Sfida"}
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var gridEl=$("grid"), trayEl=$("tray"), feedbackEl=$("feedback");
+
+  var state = null;
+  var timerId = null;
+  var soundOn = true;
+  var audioCtx = null;
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec/60), s = sec%60;
+    return m + ":" + (s<10?"0":"") + s;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ---------- suoni ---------- */
+  function beep(freq, dur, delay, type){
+    if(!soundOn) return;
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay||0);
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t+dur+0.05);
+    }catch(e){}
+  }
+  function sndGood(){ beep(660,.16,0); beep(880,.22,.1); }
+  function sndBad(){ beep(196,.28,0,"triangle"); }
+  function sndBingo(){ [523,659,784,1047].forEach(function(f,i){ beep(f,.32,i*.13); }); }
+
+  function speak(hz){
+    try{
+      if(!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(hz);
+      u.lang = "zh-CN"; u.rate = 0.82;
+      var voices = window.speechSynthesis.getVoices() || [];
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("zh")===0){ u.voice = voices[i]; break; }
+      }
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---------- partita ---------- */
+  function pickWords(size, theme){
+    var need = size*size - (size===5 ? 1 : 0);
+    var pool = theme==="tutti" ? WORDS.slice() : WORDS.filter(function(w){ return w.cat===theme; });
+    var rest = WORDS.filter(function(w){ return pool.indexOf(w)===-1; });
+    var chosen = [], usedPy = {}, supplemented = false;
+
+    function take(list, count){
+      var shuffled = shuffle(list);
+      for(var i=0;i<shuffled.length && count>0;i++){
+        var w = shuffled[i];
+        var key = w.py.toLowerCase();
+        if(usedPy[key]) continue; /* niente pinyin uguali sulla stessa cartella */
+        usedPy[key] = true; chosen.push(w); count--;
+      }
+      return count;
+    }
+    var missing = take(pool, need);
+    if(missing > 0){ supplemented = true; take(rest, missing); }
+
+    /* intrusi per la lista */
+    var nDistr = LEVELS[size].distractors;
+    var distrPool = shuffle(pool.concat(rest)).filter(function(w){
+      return chosen.indexOf(w)===-1 && !usedPy[w.py.toLowerCase()];
+    });
+    var distractors = [];
+    for(var i=0;i<distrPool.length && distractors.length<nDistr;i++){
+      var d = distrPool[i];
+      if(usedPy[d.py.toLowerCase()]) continue;
+      usedPy[d.py.toLowerCase()] = true;
+      distractors.push(d);
+    }
+    return {words:chosen, distractors:distractors, supplemented:supplemented};
+  }
+
+  function newGame(keepWords){
+    var size = state ? state.size : 4;
+    var theme = $("theme").value;
+    var picked, words, distractors, supplemented = false;
+    if(keepWords && state){
+      words = state.allWords; distractors = state.distractors; supplemented = state.supplemented;
+    }else{
+      picked = pickWords(size, theme);
+      words = picked.words; distractors = picked.distractors; supplemented = picked.supplemented;
+    }
+
+    var cells = shuffle(words).map(function(w){ return {word:w, found:false, free:false}; });
+    if(size===5){
+      cells.splice(12, 0, {word:null, found:true, free:true});
+    }
+    var tray = shuffle(words.concat(distractors)).map(function(w){
+      return {word:w, used:false, distractor:distractors.indexOf(w)!==-1};
+    });
+
+    state = {
+      size:size, theme:theme,
+      cells:cells, tray:tray,
+      allWords:words, distractors:distractors, supplemented:supplemented,
+      selCell:null, selChip:null,
+      started:false, paused:false, finished:false, untimed:false,
+      remaining:LEVELS[size].seconds, elapsed:0,
+      errors:0, hints:LEVELS[size].hints, hintsUsed:0,
+      foundCount:0, need:words.length,
+      bingoDone:false, bingoAt:null, linesDone:0,
+      showMeaning:$("show-meaning").checked
+    };
+    stopTimer();
+    $("overlay").classList.remove("show");
+    $("bingo-banner").classList.remove("show");
+    $("veil-wrap").classList.remove("is-paused");
+    $("pause-btn").setAttribute("aria-pressed","false");
+    $("pause-label").textContent = "Pausa";
+    renderAll();
+    setFeedback("Tocca il <strong>pinyin</strong>, poi l’ideogramma giusto. Il tempo parte alla prima mossa.", "");
+  }
+
+  function startTimerIfNeeded(){
+    if(state.started || state.finished) return;
+    state.started = true;
+    stopTimer();
+    timerId = setInterval(tick, 1000);
+  }
+  function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+  function tick(){
+    if(!state || state.paused || state.finished) return;
+    state.elapsed++;
+    if(!state.untimed){
+      state.remaining--;
+      if(state.remaining <= 10 && state.remaining > 0) beep(880,.09,0,"triangle");
+      if(state.remaining <= 0){
+        state.remaining = 0;
+        renderStats();
+        timeOut();
+        return;
+      }
+    }
+    renderStats();
+  }
+
+  /* ---------- rendering ---------- */
+  function renderAll(){ $("board").className = "board s" + state.size; renderGrid(); renderTray(); renderStats(); renderProgress(); }
+
+  function renderGrid(){
+    gridEl.className = "grid s" + state.size;
+    gridEl.innerHTML = "";
+    state.cells.forEach(function(cell, idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell";
+      b.dataset.idx = idx;
+      if(cell.free){
+        b.classList.add("free","found");
+        b.setAttribute("aria-label","Casella libera del panda");
+        b.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+          + '<circle cx="24" cy="24" r="15" fill="#3a3f3d"/><circle cx="76" cy="24" r="15" fill="#3a3f3d"/>'
+          + '<ellipse cx="50" cy="54" rx="38" ry="35" fill="#f4f1e4" stroke="#3a3f3d" stroke-width="3"/>'
+          + '<ellipse cx="35" cy="50" rx="9" ry="12" fill="#3a3f3d" transform="rotate(-18 35 50)"/>'
+          + '<ellipse cx="65" cy="50" rx="9" ry="12" fill="#3a3f3d" transform="rotate(18 65 50)"/>'
+          + '<circle cx="36" cy="49" r="3.4" fill="#f4f1e4"/><circle cx="64" cy="49" r="3.4" fill="#f4f1e4"/>'
+          + '<ellipse cx="50" cy="64" rx="5.5" ry="4" fill="#3a3f3d"/>'
+          + '<path d="M50 68 q0 6 -7 6 M50 68 q0 6 7 6" fill="none" stroke="#3a3f3d" stroke-width="3" stroke-linecap="round"/></svg>';
+      }else if(cell.found){
+        b.classList.add("found");
+        b.setAttribute("aria-label", cell.word.hz + ", " + cell.word.py + ", " + cell.word.it + ". Trovato.");
+        b.innerHTML = '<span class="hz' + (cell.word.hz.length >= 3 ? " long" : "") + '">' + esc(cell.word.hz) + '</span>'
+          + '<span class="py">' + esc(cell.word.py) + '</span>'
+          + (state.showMeaning ? '<span class="it">' + esc(cell.word.it) + '</span>' : '');
+      }else{
+        if(state.selCell === idx) b.classList.add("selected");
+        b.setAttribute("aria-label", "Casella " + cell.word.py + (state.showMeaning ? ", " + cell.word.it : ""));
+        b.setAttribute("aria-pressed", state.selCell === idx ? "true" : "false");
+        b.innerHTML = '<span class="py">' + esc(cell.word.py) + '</span>'
+          + (state.showMeaning ? '<span class="it">' + esc(cell.word.it) + '</span>' : '');
+      }
+      b.addEventListener("click", function(){ onCell(idx); });
+      gridEl.appendChild(b);
+    });
+  }
+
+  function renderTray(){
+    trayEl.innerHTML = "";
+    state.tray.forEach(function(chip, idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (chip.word.hz.length >= 3 ? " long" : "");
+      b.dataset.idx = idx;
+      b.textContent = chip.word.hz;
+      if(chip.used) b.classList.add("used");
+      if(state.selChip === idx) b.classList.add("selected");
+      b.setAttribute("aria-label", "Ideogramma " + chip.word.hz + (chip.used ? ", già trovato" : ""));
+      b.setAttribute("aria-pressed", state.selChip === idx ? "true" : "false");
+      b.disabled = chip.used;
+      b.addEventListener("click", function(){ onChip(idx); });
+      trayEl.appendChild(b);
+    });
+    var notes = [];
+    if(state.distractors.length){
+      notes.push("Attenzione: <strong>" + state.distractors.length + " intrusi</strong> nella lista, non stanno sulla cartella.");
+    }else{
+      notes.push("Nella lista ci sono solo gli ideogrammi della cartella.");
+    }
+    if(state.supplemented){
+      notes.push("Qualche vocabolo fuori tema per riempire la cartella.");
+    }
+    $("tray-note").innerHTML = notes.join(" ");
+  }
+
+  function score(){
+    var s = state.foundCount*100 - state.errors*25 - state.hintsUsed*50;
+    if(state.finished && state.foundCount === state.need && !state.untimed){
+      s += state.remaining*5;
+    }
+    return Math.max(0, s);
+  }
+
+  function renderStats(){
+    var t = $("time-v"), box = $("stat-timer");
+    if(state.untimed){
+      t.textContent = fmt(state.elapsed);
+      box.querySelector(".k").textContent = "Tempo";
+      box.classList.remove("low");
+    }else{
+      t.textContent = fmt(state.remaining);
+      box.querySelector(".k").textContent = "Tempo";
+      box.classList.toggle("low", state.started && state.remaining <= 20);
+    }
+    $("found-v").textContent = state.foundCount + "/" + state.need;
+    $("score-v").textContent = score();
+    $("hints-v").textContent = state.hints;
+    $("hint-btn").disabled = state.hints <= 0 || state.finished;
+  }
+
+  function lines(){
+    var n = state.size, out = [], r, c, i;
+    for(r=0;r<n;r++){ var row=[]; for(c=0;c<n;c++) row.push(r*n+c); out.push(row); }
+    for(c=0;c<n;c++){ var col=[]; for(r=0;r<n;r++) col.push(r*n+c); out.push(col); }
+    var d1=[], d2=[];
+    for(i=0;i<n;i++){ d1.push(i*n+i); d2.push(i*n+(n-1-i)); }
+    out.push(d1); out.push(d2);
+    return out;
+  }
+  function lineMissing(line){
+    return line.filter(function(idx){ return !state.cells[idx].found; }).length;
+  }
+  function renderProgress(){
+    var best = Math.min.apply(null, lines().map(lineMissing));
+    var el = $("line-progress");
+    if(state.foundCount === state.need) el.textContent = "Cartella piena!";
+    else if(best === 0) el.textContent = "Bingo! Ora cartella piena";
+    else if(best === 1) el.textContent = "Manca 1 per il Bingo!";
+    else el.textContent = best + " caselle per il Bingo";
+  }
+
+  function setFeedback(html, kind, speakWord){
+    feedbackEl.className = "feedback" + (kind ? " " + kind : "");
+    feedbackEl.innerHTML = "<span>" + html + "</span>";
+    if(speakWord){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "iconbtn speak";
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> Ascolta';
+      b.setAttribute("aria-label", "Ascolta la pronuncia di " + speakWord);
+      b.addEventListener("click", function(){ speak(speakWord); });
+      feedbackEl.appendChild(b);
+    }
+  }
+
+  /* ---------- mosse ---------- */
+  function onCell(idx){
+    if(!state || state.paused || state.finished) return;
+    var cell = state.cells[idx];
+    if(cell.free){
+      setFeedback("La casella del panda è <strong>libera</strong>: conta già come trovata.", "");
+      return;
+    }
+    if(cell.found){
+      setFeedback('<span class="big-hanzi">' + esc(cell.word.hz) + '</span> <span class="big-pinyin">' + esc(cell.word.py) + '</span> — ' + esc(cell.word.it), "good", cell.word.hz);
+      return;
+    }
+    startTimerIfNeeded();
+    if(state.selChip !== null){
+      attempt(idx, state.selChip);
+      return;
+    }
+    state.selCell = (state.selCell === idx) ? null : idx;
+    renderGrid(); renderStats();
+    if(state.selCell !== null){
+      setFeedback('Cerchi <span class="big-pinyin">' + esc(cell.word.py) + '</span>: trova il suo ideogramma nella lista.', "");
+    }else{
+      setFeedback("Tocca una casella in pinyin, poi il suo ideogramma.", "");
+    }
+  }
+
+  function onChip(idx){
+    if(!state || state.paused || state.finished) return;
+    var chip = state.tray[idx];
+    if(chip.used) return;
+    startTimerIfNeeded();
+    if(state.selCell !== null){
+      attempt(state.selCell, idx);
+      return;
+    }
+    state.selChip = (state.selChip === idx) ? null : idx;
+    renderTray(); renderStats();
+    if(state.selChip !== null){
+      setFeedback('Hai scelto <span class="big-hanzi">' + esc(chip.word.hz) + '</span>: tocca la casella col suo pinyin.', "");
+    }else{
+      setFeedback("Tocca una casella in pinyin, poi il suo ideogramma.", "");
+    }
+  }
+
+  function attempt(cellIdx, chipIdx){
+    var cell = state.cells[cellIdx], chip = state.tray[chipIdx];
+    state.selCell = null; state.selChip = null;
+
+    if(cell.word.hz === chip.word.hz){
+      cell.found = true; chip.used = true; state.foundCount++;
+      sndGood();
+      renderGrid(); renderTray(); renderStats(); renderProgress();
+      var el = gridEl.children[cellIdx];
+      if(el) el.classList.add("just-found");
+      setFeedback('Giusto! <span class="big-hanzi">' + esc(cell.word.hz) + '</span> <span class="big-pinyin">' + esc(cell.word.py) + '</span> — ' + esc(cell.word.it) + ".", "good", cell.word.hz);
+      checkBingo();
+      if(state.foundCount === state.need) finishWin();
+    }else{
+      state.errors++;
+      var penalty = 0;
+      if(!state.untimed){
+        penalty = Math.min(5, state.remaining);
+        state.remaining -= penalty;
+      }
+      sndBad();
+      renderGrid(); renderTray(); renderStats();
+      var cEl = gridEl.children[cellIdx], kEl = trayEl.children[chipIdx];
+      if(cEl) cEl.classList.add("shake");
+      if(kEl) kEl.classList.add("shake");
+      var box = $("stat-timer");
+      box.classList.remove("penalty"); void box.offsetWidth; box.classList.add("penalty");
+      setFeedback('Non è lui: <span class="big-hanzi">' + esc(chip.word.hz) + '</span> non si legge <span class="big-pinyin">' + esc(cell.word.py) + '</span>.' +
+        (penalty ? " <strong>−" + penalty + " secondi!</strong>" : ""), "bad");
+      if(!state.untimed && state.remaining <= 0) timeOut();
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(text){
+    var t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4200);
+  }
+
+  function checkBingo(){
+    var done = lines().filter(function(l){ return lineMissing(l) === 0; }).length;
+    if(done > state.linesDone){
+      var first = !state.bingoDone;
+      state.linesDone = done;
+      if(first){
+        state.bingoDone = true;
+        state.bingoAt = state.elapsed;
+        $("bingo-text").textContent = "Prima linea completata in " + fmt(state.elapsed) +
+          ". Continua: ora punta alla cartella piena!";
+        $("bingo-banner").classList.add("show");
+        showToast("BINGO! Prima linea in " + fmt(state.elapsed));
+        sndBingo(); confetti();
+        setTimeout(function(){ $("bingo-banner").classList.remove("show"); }, 6000);
+      }else{
+        setFeedback("<strong>Altra linea completa!</strong> Ne hai già " + done + ". Continua così.", "good");
+        showToast("Altra linea completa! (" + done + ")");
+        sndBingo();
+      }
+    }
+    renderProgress();
+  }
+
+  function confetti(){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = ["#3e7563","#b35a36","#b98a2f","#7d9b76","#c47b58"];
+    for(var i=0;i<70;i++){
+      var d = document.createElement("div");
+      d.className = "confetti";
+      d.style.left = (Math.random()*100) + "vw";
+      d.style.background = colors[i % colors.length];
+      d.style.animationDuration = (2.2 + Math.random()*1.8) + "s";
+      d.style.animationDelay = (Math.random()*0.5) + "s";
+      d.style.transform = "rotate(" + (Math.random()*360) + "deg)";
+      document.body.appendChild(d);
+      (function(el){ setTimeout(function(){ el.remove(); }, 4600); })(d);
+    }
+  }
+
+  /* ---------- fine partita ---------- */
+  function starsFor(){
+    var s = 1;
+    if(state.foundCount === state.need) s = 2;
+    if(state.foundCount === state.need && state.errors <= 3 && state.hintsUsed === 0) s = 3;
+    if(state.foundCount < state.need && state.bingoDone) s = 2;
+    return s;
+  }
+
+  function showSheet(win){
+    var title = $("sheet-title"), lead = $("sheet-lead"), actions = $("sheet-actions");
+    var st = starsFor();
+    $("stars").innerHTML = [1,2,3].map(function(i){
+      return '<span class="' + (i<=st ? "" : "off") + '">★</span>';
+    }).join("");
+
+    if(win){
+      title.innerHTML = 'Cartella piena! <span class="hanzi">太棒了</span>';
+      lead.textContent = "Hai trovato tutti i " + state.need + " ideogrammi" +
+        (state.bingoAt !== null ? ", con il primo Bingo a " + fmt(state.bingoAt) : "") +
+        (state.untimed ? ", senza fretta." : " e " + fmt(state.remaining) + " di tempo avanzato.") +
+        (state.distractors.length ? " Gli intrusi sono rimasti nella lista, ben fatto." : "");
+      actions.innerHTML = "";
+      actions.appendChild(actionBtn("Nuova cartella", "btn primary", function(){ newGame(false); }));
+      actions.appendChild(actionBtn("Stessi vocaboli, nuova sfida", "btn", function(){ newGame(true); }));
+    }else{
+      title.innerHTML = 'Tempo scaduto <span class="hanzi">时间到</span>';
+      lead.textContent = "Hai trovato " + state.foundCount + " ideogrammi su " + state.need +
+        (state.bingoDone ? " e hai fatto Bingo in " + fmt(state.bingoAt) + ". " : ". ") +
+        "Puoi riprovare con gli stessi vocaboli, continuare senza tempo per finire la cartella, o pescare una cartella nuova.";
+      actions.innerHTML = "";
+      actions.appendChild(actionBtn("Riprova gli stessi vocaboli", "btn primary", function(){ newGame(true); }));
+      actions.appendChild(actionBtn("Continua senza tempo", "btn jade", continueUntimed));
+      actions.appendChild(actionBtn("Nuova cartella", "btn", function(){ newGame(false); }));
+    }
+
+    $("s-time").textContent = fmt(state.elapsed);
+    $("s-found").textContent = state.foundCount + "/" + state.need;
+    $("s-errors").textContent = state.errors;
+    $("s-score").textContent = score();
+    renderRecap();
+    $("overlay").classList.add("show");
+    var first = actions.querySelector("button");
+    if(first) first.focus({preventScroll:true});
+  }
+
+  function actionBtn(label, cls, fn){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.textContent = label;
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function finishWin(){
+    state.finished = true;
+    stopTimer();
+    renderStats(); renderProgress();
+    sndBingo(); confetti();
+    setTimeout(function(){ showSheet(true); }, 650);
+  }
+
+  function timeOut(){
+    if(state.finished) return;
+    state.finished = true;
+    stopTimer();
+    sndBad();
+    setFeedback("<strong>Tempo scaduto!</strong> Hai trovato " + state.foundCount + " ideogrammi su " + state.need + ".", "bad");
+    setTimeout(function(){ showSheet(false); }, 500);
+  }
+
+  function continueUntimed(){
+    $("overlay").classList.remove("show");
+    state.finished = false;
+    state.untimed = true;
+    state.started = true;
+    stopTimer();
+    timerId = setInterval(tick, 1000);
+    renderStats();
+    setFeedback("Si continua <strong>senza tempo</strong>: finisci la cartella con calma.", "");
+  }
+
+  function renderRecap(){
+    var rows = $("recap-rows");
+    rows.innerHTML = "";
+    var foundHz = {};
+    state.cells.forEach(function(c){ if(c.word && c.found) foundHz[c.word.hz] = true; });
+    state.allWords.forEach(function(w){
+      var r = document.createElement("div");
+      r.className = "recap-row";
+      r.innerHTML = '<span class="hz">' + esc(w.hz) + '</span>'
+        + '<span class="py">' + esc(w.py) + '</span>'
+        + '<span class="it">' + esc(w.it) + (foundHz[w.hz] ? "" : " · da trovare") + '</span>';
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "iconbtn speak";
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:17px;height:17px"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+      b.setAttribute("aria-label", "Ascolta la pronuncia di " + w.hz + " (" + w.py + ")");
+      b.addEventListener("click", function(){ speak(w.hz); });
+      r.appendChild(b);
+      rows.appendChild(r);
+    });
+  }
+
+  /* ---------- controlli ---------- */
+  $("level-seg").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-level]");
+    if(!btn) return;
+    var size = parseInt(btn.dataset.level, 10);
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    if(!state) state = {size:size};
+    state.size = size;
+    newGame(false);
+  });
+  $("theme").addEventListener("change", function(){ closeSheet("options-overlay","options-btn"); newGame(false); });
+  $("show-meaning").addEventListener("change", function(){
+    state.showMeaning = this.checked;
+    renderGrid();
+  });
+  $("new-game").addEventListener("click", function(){ newGame(false); });
+
+  $("hint-btn").addEventListener("click", function(){
+    if(!state || state.paused || state.finished || state.hints <= 0) return;
+    startTimerIfNeeded();
+    state.hints--; state.hintsUsed++;
+
+    if(state.selCell !== null){
+      var cell = state.cells[state.selCell];
+      var chipIdx = state.tray.findIndex(function(c){ return !c.used && c.word.hz === cell.word.hz; });
+      setFeedback('Aiuto: <span class="big-pinyin">' + esc(cell.word.py) + '</span> = <strong>' + esc(cell.word.it) + '</strong>. L’ideogramma giusto lampeggia.', "");
+      renderTray();
+      var el = trayEl.children[chipIdx];
+      if(el){ el.classList.add("hint-flash"); }
+    }else if(state.selChip !== null){
+      var chip = state.tray[state.selChip];
+      var cellIdx = state.cells.findIndex(function(c){ return c.word && !c.found && c.word.hz === chip.word.hz; });
+      if(cellIdx === -1){
+        setFeedback('Aiuto: <span class="big-hanzi">' + esc(chip.word.hz) + '</span> è un <strong>intruso</strong>, non sta sulla cartella.', "");
+      }else{
+        setFeedback('Aiuto: <span class="big-hanzi">' + esc(chip.word.hz) + '</span> = <strong>' + esc(chip.word.it) + '</strong>. La sua casella lampeggia.', "");
+        renderGrid();
+        var cel = gridEl.children[cellIdx];
+        if(cel){ cel.classList.add("hint-flash"); }
+      }
+    }else{
+      var open = state.cells.map(function(c,i){ return {c:c,i:i}; })
+        .filter(function(x){ return x.c.word && !x.c.found; });
+      var pick = open[Math.floor(Math.random()*open.length)];
+      state.selCell = pick.i;
+      renderGrid();
+      var chipIdx2 = state.tray.findIndex(function(c){ return !c.used && c.word.hz === pick.c.word.hz; });
+      renderTray();
+      var el2 = trayEl.children[chipIdx2];
+      if(el2) el2.classList.add("hint-flash");
+      setFeedback('Aiuto: cerca <span class="big-hanzi">' + esc(pick.c.word.hz) + '</span> per <span class="big-pinyin">' + esc(pick.c.word.py) + '</span>, già selezionata.', "");
+    }
+    renderStats();
+  });
+
+  function setPaused(p){
+    if(!state || state.finished) return;
+    if(p && !state.started){
+      setFeedback("La partita non è ancora iniziata: tocca una casella per far partire il tempo.", "");
+      return;
+    }
+    state.paused = p;
+    $("veil-wrap").classList.toggle("is-paused", p);
+    $("pause-btn").setAttribute("aria-pressed", p ? "true" : "false");
+    $("pause-label").textContent = p ? "Riprendi" : "Pausa";
+    if(p) setFeedback("Partita in pausa: il tempo è fermo.", "");
+  }
+  $("pause-btn").addEventListener("click", function(){ setPaused(!state.paused); });
+  $("resume-btn").addEventListener("click", function(){ setPaused(false); });
+
+  $("sound-btn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    $("sound-label").textContent = soundOn ? "Suoni sì" : "Suoni no";
+    if(soundOn) sndGood();
+  });
+
+  $("copy-btn").addEventListener("click", function(){
+    var linesOut = ["Ideogrammi:"];
+    state.allWords.forEach(function(w){ linesOut.push(w.hz); });
+    linesOut.push("", "Pinyin:");
+    state.allWords.forEach(function(w){ linesOut.push(w.py); });
+    linesOut.push("", "Italiano:");
+    state.allWords.forEach(function(w){ linesOut.push(w.it); });
+    var text = linesOut.join("\n");
+    var label = $("copy-label");
+    function done(){ label.textContent = "Copiati!"; setTimeout(function(){ label.textContent = "Copia i vocaboli a parti divise"; }, 2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ label.textContent = "Copia non riuscita"; }
+      ta.remove();
+    }
+  });
+
+
+  /* ---------- pannelli regole / opzioni ---------- */
+  function openSheet(id, btnId){
+    $(id).classList.add("show");
+    $(btnId).setAttribute("aria-expanded","true");
+    var sheet = $(id).querySelector(".sheet");
+    if(sheet) sheet.scrollTop = 0;
+    var first = $(id).querySelector(".sheet-actions button, select, input");
+    if(first) first.focus({preventScroll:true});
+    if(sheet) sheet.scrollTop = 0;
+  }
+  function closeSheet(id, btnId){
+    $(id).classList.remove("show");
+    if(btnId) $(btnId).setAttribute("aria-expanded","false");
+  }
+  $("rules-btn").addEventListener("click", function(){ openSheet("rules-overlay","rules-btn"); });
+  $("options-btn").addEventListener("click", function(){ openSheet("options-overlay","options-btn"); });
+  $("rules-close").addEventListener("click", function(){ closeSheet("rules-overlay","rules-btn"); $("rules-btn").focus(); });
+  $("options-close").addEventListener("click", function(){ closeSheet("options-overlay","options-btn"); $("options-btn").focus(); });
+  ["rules-overlay","options-overlay"].forEach(function(id){
+    $(id).addEventListener("click", function(e){
+      if(e.target === this) closeSheet(id, id === "rules-overlay" ? "rules-btn" : "options-btn");
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if($("rules-overlay").classList.contains("show")){
+        closeSheet("rules-overlay","rules-btn");
+      }else if($("options-overlay").classList.contains("show")){
+        closeSheet("options-overlay","options-btn");
+      }else if($("overlay").classList.contains("show") && state && state.foundCount === state.need){
+        $("overlay").classList.remove("show");
+      }else if(state && state.paused){
+        setPaused(false);
+      }
+    }
+  });
+
+  if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
+
+  state = {size:4};
+  newGame(false);
+})();
+</script>
+</body>
+</html>
