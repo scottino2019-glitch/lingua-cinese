@@ -1,0 +1,22 @@
+{
+  "id": "mini-libro-20261220",
+  "type": "storia",
+  "title": "小狗和面包",
+  "quote": "Xiǎogǒu hé miànbāo — Il cagnolino e il pane",
+  "tag": "HSK 1",
+  "updated": "2026-12-20",
+  "pages": [
+    {
+      "zh": "一只小狗看见一块面包。\n它很高兴，它想吃面包。",
+      "py": "Yì zhī xiǎogǒu kànjiàn yí kuài miànbāo.\nTā hěn gāoxìng, tā xiǎng chī miànbāo.",
+      "it": "Un cagnolino vede un pezzo di pane.\nÈ molto contento: vuole mangiare il pane.",
+      "note": "看见 kànjiàn = vedere, scorgere · 面包 miànbāo = pane"
+    },
+    {
+      "zh": "小狗吃面包，也喝水。\n它说：“谢谢！面包很好吃。”",
+      "py": "Xiǎogǒu chī miànbāo, yě hē shuǐ.\nTā shuō: “Xièxie! Miànbāo hěn hǎochī.”",
+      "it": "Il cagnolino mangia il pane e beve anche l'acqua.\nDice: «Grazie! Il pane è molto buono.»",
+      "note": "好吃 hǎochī = buono da mangiare · 喝水 hē shuǐ = bere acqua"
+    }
+  ]
+}
