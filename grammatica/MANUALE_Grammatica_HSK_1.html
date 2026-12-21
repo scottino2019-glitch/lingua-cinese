@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="it" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammatica HSK 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Crimson+Pro:wght@400;600&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper-bg: #fdfaf6;
+            --text-dark: #1a1a1a;
+            --accent-gold: #c0a080;
+            --sidebar-dark: #121212;
+        }
+
+        body { 
+            background-color: var(--paper-bg); 
+            color: var(--text-dark); 
+            font-family: 'Crimson Pro', serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .title-font { font-family: 'Cormorant Garamond', serif; }
+
+        /* Struttura Capitolo Professionale */
+        .ch-header { text-align: center; margin-bottom: 4rem; }
+        .ch-label { 
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .ch-title { 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 5vw, 35px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: #000;
+        }
+        .ch-separator {
+            width: 80px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 2rem auto;
+            opacity: 0.6;
+        }
+
+        /* Elementi del Libro di Grammatica */
+        .grammar-content { font-size: 17px; line-height: 1.8; text-align: justify; }
+        
+        /* Tabelle Grammaticali */
+        .grammar-table-wrapper { margin: 2rem 0; overflow-x: auto; }
+        .grammar-table {
+            width: 100%;
+            border-top: 2px solid var(--text-dark);
+            border-bottom: 2px solid var(--text-dark);
+            font-family: 'Crimson Pro', serif;
+        }
+        .grammar-table th {
+            padding: 1rem;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: rgba(0,0,0,0.02);
+            border-bottom: 1px solid #ddd;
+        }
+        .grammar-table td { padding: 1rem; border-bottom: 1px solid #eee; }
+        .grammar-table tr:last-child td { border-bottom: none; }
+
+        /* Box Nota/Eccezione */
+        .note-box {
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background-color: #fff;
+            border: 1px solid #e5e1da;
+            border-left: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
+            border-radius: 0 8px 8px 0;
+        }
+        .note-box-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Esempi */
+        .example-block {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+            border-left: 1px solid #ddd;
+            font-style: italic;
+            color: #444;
+        }
+        .example-item { margin-bottom: 0.5rem; position: relative; }
+        .example-item::before { content: "•"; color: var(--accent-gold); position: absolute; left: -1rem; }
+
+        /* 4. EVIDENZIATORI E MARCATORE TESTO */
+        .m-oro { background-color: rgba(251, 191, 36, 0.3); padding: 0 4px; border-radius: 4px; font-weight: 600; }
+        .m-rosso { background-color: rgba(239, 68, 68, 0.2); padding: 0 4px; border-radius: 4px; color: #b91c1c; font-weight: 600; }
+        .m-verde { background-color: rgba(34, 197, 94, 0.2); padding: 0 4px; border-radius: 4px; color: #15803d; }
+        .m-blu { background-color: rgba(59, 130, 246, 0.15); padding: 0 4px; border-radius: 4px; color: #1d4ed8; }
+        .m-focus {
+            background: linear-gradient(120deg, rgba(254, 240, 138, 0.4) 0%, rgba(254, 240, 138, 0.4) 100%);
+            background-repeat: no-repeat; background-size: 100% 0.4em; background-position: 0 88%; font-weight: bold;
+        }
+        .errore-grammaticale { text-decoration: underline wavy #ef4444 2px; text-underline-offset: 5px; }
+        .testo-blu { color: #1e40af;}
+        .testo-rosso {color: #b91c1c;  }
+        /* Classe per sottolineatura importante Rossa */
+        .testo-importante-red {
+            text-decoration: underline;
+            text-decoration-color: #ff0000;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        /* Classe per sottolineatura importante Blu */
+        .testo-importante-blue {
+            text-decoration: underline;
+            text-decoration-color: #0000ff;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        /* notebook righe */
+        .notebook-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    perspective: 1000px;
+  }
+
+  .notebook-card {
+    background-color: #fdfaf0;
+    background-image: 
+      linear-gradient(90deg, transparent 39px, #abced4 39px, #abced4 41px, transparent 41px),
+      linear-gradient(#e1e1e1 0.1em, transparent 0.1em);
+    background-size: 100% 1.5rem;
+    padding: 2rem 1rem 1.5rem 3.5rem;
+    border-radius: 5px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1), 1px 1px 2px rgba(0,0,0,0.1);
+    position: relative;
+    border: 1px solid #d2c8b1;
+    min-height: 300px;
+    font-family: 'Special Elite', system-ui, serif;
+    color: #3d3d3d;
+  }
+
+  .notebook-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40px;
+    height: 100%;
+    width: 1px;
+    background-color: #ffadad;
+  }
+
+  .vintage-header {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    line-height: 1.5rem;
+    border-bottom: 2px solid #2c3e50;
+    display: inline-block;
+  }
+
+  .grammar-rule {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .example-box {
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 1px dashed #999;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    font-style: italic;
+    transform: rotate(-1deg);
+  }
+
+  .example-label {
+    font-weight: bold;
+    color: #c0392b;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .ink-stain {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+         /* --- STILE POST-IT --- */
+       .post-it {
+  width: 250px;
+  min-height: 250px;
+  background-color: #fdfd96; /* Colore giallo tipico dei post-it */
+  padding: 20px 25px;
+  position: relative;
+  font-family: 'Reenie Beanie', cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.5rem;
+  color: #111;
+  /* Leggera rotazione statica e ombra di base */
+  transform: rotate(-3deg);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Effetto tridimensionale dell'angolo in basso a destra */
+.post-it::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 15px;
+  right: 10px;
+  width: 50%;
+  height: 20%;
+  /* Ombra più marcata e ruotata per simulare il distacco dalla superficie */
+  box-shadow: 0 15px 12px rgba(0, 0, 0, 0.4);
+  transform: rotate(5deg);
+}
+
+/* Stile per i contenuti interni */
+.post-it h2 {
+  margin-top: 0;
+  font-size: 2.0rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 5px;
+}
+
+.post-it ul {
+  padding-left: 20px;
+  margin: 15px 0 0 0;
+}
+
+.post-it li {
+  margin-bottom: 8px;
+}
+
+        /* Stile del box multiplo */
+  .chinese-examples-box {
+        max-width: 500px; /* Mantiene il     box compatto */
+        margin: 2.5rem 0;
+        padding: 2rem;
+        background-color: #fff;
+        border: 1px solid #e5e1da;
+        border-left: 4px solid var(--accent-gold);
+        box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
+        border-radius: 0 8px 8px 0;
+       font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.box-header {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 8px;
+}
+
+/* Lista degli esempi */
+.example-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Spazio tra i vari esempi */
+}
+
+.example-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Stile per i caratteri cinesi e il Pinyin */
+.chinese-text {
+  /* Font specifici per una lettura chiara dei caratteri cinesi */
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  font-size: 1.3rem; /* Grandezza leggibile ma non enorme */
+  color: #1f2937;
+  line-height: 2; /* Spazio extra necessario per accogliere il Pinyin */
+}
+
+/* Regole per il tag ruby */
+ruby {
+  ruby-align: center;
+  margin-right: 2px; /* Leggero respiro tra le parole/caratteri */
+}
+
+rt {
+  font-size: 0.55em; /* Dimensione del pinyin rispetto al carattere */
+  color: #6b7280;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  font-weight: normal;
+  transform: translateY(-2px); /* Alza leggermente il pinyin */
+}
+
+/* Stile della traduzione italiana */
+.italian-translation {
+  font-size: 0.95rem;
+  color: #4b5563;
+  font-style: italic;
+  padding-left: 4px;
+  border-left: 2px solid #3b82f6; /* Una riga azzurra per evidenziare la traduzione */
+}
+/* Contenitore per l'esempio singolo */
+.chinese-example-single {
+      max-width: 500px;
+      margin: 2.5rem 0;
+      padding: 2rem;
+      background-color: #fff;
+      border: 1px solid #e5e1da;
+      border-left: 4px solid var(--accent-gold);
+      box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+     flex-direction: column;
+     gap: 10px; /* Distanza tra la frase in cinese e la traduzione */
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+/* Box grammatica più esempi */
+    .vintage-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #f5f1e6; /* Beigiolino vintage */
+    border-left: 10px solid #d44d26; /* Striscia rosso-arancio */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    border-radius: 0 8px 8px 0;
+    overflow: hidden;
+}
+
+.grammar-row {
+    display: flex; /* Forza l'affiancamento */
+    border-bottom: 1px solid rgba(212, 77, 38, 0.2);
+}
+
+.theory-side, .example-side {
+    width: 50%; /* Metà esatta */
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.theory-side {
+    border-right: 1px solid rgba(212, 77, 38, 0.2);
+}
+
+.example-side {
+    background-color: rgba(253, 250, 243, 0.6);
+}
+
+/* Applichiamo Dancing Script */
+.vintage-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    color: #d44d26;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.vintage-translation {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+ 
+   color: #555;
+    display: block;
+    margin-top: 10px;
+}
+
+.theory-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+}
+    /* Contenitore principale del dialogo */
+.dialogue-box {
+  max-width: 500px;
+  background-color: #f9fafb; /* Sfondo leggermente grigio per far risaltare i fumetti */
+  border: 1px solid #e0e4e8;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Spazio tra un messaggio e l'altro */
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Riga del messaggio */
+.message-row {
+  display: flex;
+  align-items: flex-end; /* Allinea l'avatar in basso alla bolla */
+  gap: 10px;
+}
+
+/* Messaggio a sinistra (Interlocutore A) */
+.message-row.left {
+  justify-content: flex-start;
+}
+
+/* Messaggio a destra (Interlocutore B) */
+.message-row.right {
+  justify-content: flex-end;
+}
+
+/* Avatar (Pallino con la lettera) */
+.avatar {
+  width: 32px;
+  height: 32px;
+  background-color: #d1d5db;
+  color: #374151;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.message-row.right .avatar {
+  background-color: #3b82f6; /* Colore diverso per l'interlocutore B */
+  color: white;
+}
+
+/* Stile base della bolla/fumetto */
+.bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Bolla di sinistra (A) */
+.message-row.left .bubble {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-bottom-left-radius: 4px; /* Crea l'effetto "coda" del fumetto a sinistra */
+}
+
+/* Bolla di destra (B) */
+.message-row.right .bubble {
+  background-color: #eff6ff; /* Azzurrino chiaro stile chat */
+  border: 1px solid #bfdbfe;
+  border-bottom-right-radius: 4px; /* Crea l'effetto "coda" del fumetto a destra */
+}
+/* Audio */
+.card { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 20px; 
+            padding: 20px; 
+            border: 1px solid #ccc; 
+            border-radius: 12px;
+            background: #fdfdfd;
+        }
+ .btn-audio { 
+            font-size: 32px; 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+
+        /* Navigazione */
+        .sidebar-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.3s;
+        }
+        .sidebar-item.active { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-gold); }
+        .sidebar-item:hover:not(.active) { background: rgba(255,255,255,0.02); }
+
+        .nav-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+        .nav-btn:hover:not(:disabled) { background: #000; color: #fff; }
+        .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+        /* Animazioni */
+        @keyframes pageFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-page { animation: pageFade 0.6s ease-out forwards; }
+    
+/* STILI RESPONSIVE AGGIUNTIVI */
+@media (max-width: 768px) {
+    /* Layout a griglia/flex che devono andare in colonna */
+    .grammar-row {
+        flex-direction: column;
+    }
+    .example-side, .theory-side {
+        width: 100% !important;
+        border-right: none !important;
+        padding: 15px !important;
+    }
+
+    /* Ridimensionamento dei box */
+    .post-it {
+        width: 100% !important;
+        max-width: 300px;
+        margin: 15px auto !important;
+    }
+    .dialogue-box, .chinese-examples-box, .vintage-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 15px !important;
+        box-sizing: border-box;
+    }
+
+    /* Riduzione dei margini laterali generali */
+    .sm\:px-16 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Aggiustamento del quaderno per schermi piccoli */
+    .notebook-card {
+        padding: 1.5rem 1rem 1rem 2.5rem !important;
+    }
+    .notebook-card::before {
+        left: 20px !important;
+    }
+
+    /* Tabelle grammaticali scrollabili orizzontalmente */
+    .grammar-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Titoli più piccoli sui cellulari */
+    .ch-title {
+        font-size: 2rem !important;
+    }
+}
+
+
+/* === Scala unica snippet (revisione Lampo) === */
+.formula-box{width:100%;max-width:760px;margin:1.75rem auto;box-sizing:border-box;text-align:center;background:#f7f0e3;border:1px solid #c0a080;border-radius:14px;padding:1.1rem 1.25rem 1.25rem}
+.formula-label{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:#8a6d4f;font-weight:700}
+.formula-content{font-size:1.75rem;line-height:1.5;font-style:normal;margin-top:.5rem}
+.description-box{width:100%;max-width:760px;margin:1.25rem auto;box-sizing:border-box;background:#fbf7ee;border-left:4px solid #c0a080;border-radius:0 12px 12px 0;padding:.9rem 1.1rem}
+.description-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8a6d4f;font-weight:700;margin-bottom:.35rem}
+.description-text{font-size:1.0625rem;line-height:1.6;margin:0}
+
+.note-box,.chinese-examples-box,.chinese-example-single,.dialogue-box,.vintage-container,.grammar-table-wrapper{width:100%;max-width:760px;margin:1.75rem auto;box-sizing:border-box}
+.note-box p,.example-block,.theory-text{font-size:1.125rem;line-height:1.65}
+.note-box-title,.box-header{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase}
+.chinese-text{font-size:1.625rem;line-height:1.9;font-style:normal}
+.chinese-text rt{font-size:.8125rem}
+.italian-translation{font-size:1.0625rem;line-height:1.5;margin-top:.35rem}
+.example-list{margin:0;padding-left:1.25rem}
+.example-item{margin-bottom:1rem}
+.grammar-table{width:100%;font-size:1.0625rem}
+.grammar-table th,.grammar-table td{padding:.8rem 1rem;text-align:left}
+.post-it{font-size:1.125rem;line-height:1.55;max-width:520px;margin:1.75rem auto}
+.vintage-title{font-size:1.375rem;line-height:1.35}
+@media(max-width:640px){.chinese-text{font-size:1.45rem}.note-box p,.example-block,.theory-text{font-size:1.0625rem}}
+
+/* Scala finale scelta da Silvia: titolo 35, sottotitoli 18, testo 17, box 16, cinese 22 */
+.grammar-content{font-size:17px;line-height:1.7}
+.grammar-content h2,.grammar-content h3,.vintage-title{font-size:18px !important;line-height:1.4}
+.note-box p,.example-block,.theory-text,.description-text,.post-it,.grammar-table{font-size:16px !important;line-height:1.6}
+.chinese-text{font-size:22px !important;line-height:1.85}
+.italian-translation{font-size:16px !important}
+.formula-content{font-size:22px !important}
+@media(max-width:640px){.chinese-text{font-size:20px !important}.grammar-content{font-size:16px}}
+
+/* Lista esempi e post-it leggibili su telefono */
+.example-block,.example-list,.example-item{font-size:17px !important;font-style:normal !important;line-height:1.65;color:#333}
+.italian-translation{font-size:17px !important;font-style:normal !important;line-height:1.6}
+.post-it{font-size:23px !important;line-height:1.45}
+.post-it h2{font-size:26px !important;line-height:1.3}
+.post-it li{font-size:22px !important;line-height:1.45}
+</style>
+</head>
+<body class="h-full flex overflow-hidden">
+    <div class="flex h-full w-full">
+        <aside id="sidebar" class="w-80 h-full bg-[#121212] text-[#d1d1d1] flex-shrink-0 z-30 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full fixed lg:relative shadow-2xl">
+            <div class="p-10 border-b border-white/5"><h1 class="title-font text-2xl font-bold text-white">Grammatica HSK 1</h1><div class="text-[10px] uppercase tracking-[0.3em] mt-3 text-[#c0a080] font-bold">Manuale d'Autore</div></div>
+            <nav class="flex-1 overflow-y-auto py-6" id="toc-container"></nav>
+        </aside>
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-20 lg:hidden hidden"></div>
+        <main class="flex-1 h-full overflow-y-auto flex flex-col items-center">
+            <div class="max-w-3xl w-full px-8 sm:px-16 py-20 lg:py-32 flex-1">
+                <article id="book-content">
+                    <header class="ch-header"><span id="display-ch-label" class="ch-label"></span><h2 id="display-ch-title" class="ch-title"></h2><div class="ch-separator"></div></header>
+                    <div id="display-ch-body" class="grammar-content"></div>
+                </article>
+                <footer class="mt-32 pt-10 border-t border-black/5 flex justify-between items-center">
+                    <button onclick="changeChapter(-1)" id="btn-prev" class="nav-btn">Precedente</button>
+                    <span id="nav-counter" class="text-[10px] font-bold uppercase tracking-widest opacity-30"></span>
+                    <button onclick="changeChapter(1)" id="btn-next" class="nav-btn">Successivo</button>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <button onclick="toggleSidebar()" class="lg:hidden fixed top-6 left-6 bg-white/80 p-3 rounded-full shadow-lg z-40"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <script>
+        let state = {"title":"Grammatica HSK 1","author":"Manuale d'Autore","chapters":[{"label":"Introduzione","title":"Nuovo HSK1","body":"\n                <p>Il programma del nuovo esame HSK, pubblicato a novembre 2025, elenca 70 punti grammaticali per l’HSK 1. Coprono le basi: pronomi e parole interrogative, numeri e classificatori, avverbi come 很 e 都, le particelle 的, 了 e 吗, e i primi schemi di frase. </p>\n\n\n\n\n\n\n"},{"label":"Capitolo I","title":"Morfemi, i piccoli pezzettini","body":"<div class=\"description-box\"><div class=\"description-label\">Descrizione</div><p class=\"description-text\">I morfemi sono pezzettini piccoli che si attaccano a una parola e ne cambiano un po' il significato. Alcuni vanno davanti, altri dietro. Da soli non fanno una frase, ma aiutano a capire tante parole.</p></div>\n<div class=\"formula-box\"><div class=\"formula-label\">Formula</div><div class=\"formula-content\">pezzettino + parola / parola + pezzettino</div></div>\n<div style=\"margin:24px auto;background:repeating-linear-gradient(180deg,#fdfbf3 0,#fdfbf3 31px,#cfdde8 32px);border:1px solid #d6cbb9;border-left:5px solid #c98a8a;border-radius:8px;padding:26px 28px;box-shadow:0 8px 18px rgba(90,75,55,.12)\"><div style=\"font-size:18px;font-weight:700;color:#6b4a2f\">Davanti o dietro?</div><p style=\"font-size:17px;line-height:1.9;color:#4a3a2c;margin:10px 0 0\">Ecco i pezzettini che incontrerai nei prossimi capitoli:</p><p style=\"font-size:16px;line-height:1.8;color:#5c4938;margin:12px 0 0\">• <strong style=\"font-size:19px;color:#243447\">第</strong> · <em>dì</em> · davanti a un numero = primo, secondo, terzo...<br>• <strong style=\"font-size:19px;color:#243447\">小</strong> · <em>xiǎo</em> · davanti = piccolo, tenero; davanti a un cognome: nome affettuoso<br>• <strong style=\"font-size:19px;color:#243447\">们</strong> · <em>men</em> · dietro, dopo una persona = plurale delle persone<br>• <strong style=\"font-size:19px;color:#243447\">边</strong> · <em>biān</em> · dietro, dopo una posizione = lato, parte: sopra, sotto, dentro…</p></div>\n<div style=\"max-width:520px;margin:28px auto;background:repeating-linear-gradient(180deg,#f6efb8 0,#f6efb8 42px,#b9d8cf 43px,#f6efb8 44px);border:1px solid #d8cfa0;border-radius:4px 14px 90px 8px;padding:54px 30px 38px;transform:rotate(-3deg);box-shadow:-3px 6px 14px rgba(80,70,40,.18);position:relative;text-align:center\"><div style=\"position:absolute;top:14px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fc8ee,#4a86c5 65%,#2f639c);box-shadow:-3px 6px 6px rgba(60,60,60,.25)\"></div><div style=\"font-size:18px;font-weight:700;color:#8a4a6b\">Piano piano:</div><p style=\"font-size:17px;line-height:1.7;color:#5c4a3a;margin:10px 0 0\">Non impararli a memoria tutti insieme: uno alla volta, nei capitoli dopo.</p></div>\n<div style=\"max-width:620px;margin:28px auto;background:#fffdf4;border:2px solid #e5c07b;border-radius:14px;padding:22px 26px;box-shadow:0 8px 20px rgba(90,75,55,.10)\"><div style=\"font-size:18px;font-weight:800;color:#8a5a12\">Riassunto regole</div><ul style=\"font-size:17px;line-height:1.8;color:#4a3a2c;margin:10px 0 0;padding-left:22px\"><li>Davanti o dietro, i morfemi cambiano la parola piano piano.</li></ul></div>"},{"label":"Capitolo 2","title":"— 第: primo, secondo, terzo","body":"<p>第 si mette davanti a un numero e trasforma il numero in un ordine.\nÈ un po' come il nostro: primo, secondo, terzo.</p>\n<br>\n<div class=\"formula-box\"><div class=\"formula-label\">Formula</div><div class=\"formula-content\">第 dì + numero</div></div>\n\n <div class=\"chinese-examples-box\">\n  <div class=\"box-header\">Esempi pratici</div>\n <ul class=\"example-list\">\n    <!-- Esempio 1 -->\n    <li class=\"example-item\">\n      <div class=\"chinese-text\">\n        <ruby>第<rt>dì</rt></ruby>\n        <ruby>一<rt>yī</rt></ruby>\n       \n      </div>\n      <div class=\"italian-translation\">primo</div>\n    </li>\n\n    <!-- Esempio 2 -->\n    <li class=\"example-item\">\n      <div class=\"chinese-text\">\n        <ruby>第<rt>dì</rt></ruby>\n        <ruby>二<rt>èr</rt></ruby>\n        \n      </div>\n      <div class=\"italian-translation\">secondo</div>\n    </li>\n <!-- Esempio 3 -->\n    <li class=\"example-item\">\n      <div class=\"chinese-text\">\n        <ruby>第<rt>dì</rt></ruby>\n        <ruby>三<rt>sān</rt></ruby>\n        \n      </div>\n      <div class=\"italian-translation\">terzo</div>\n    </li>\n  </ul>\n</div> \n <h2 class=\" text-2xl md:text-3xl text-gray-800 font-bold mt-10 mb-6 pb-2 border-b-2 border-[#c0a080]/50 tracking-wide\" >\n<span class=\"testo-blu\">Frasi complete</span>\n</h2> \n\n<div class=\"example-block\">\n    <div class=\"example-item\">   <div class=\"chinese-text\">\n        <ruby>我<rt>Wǒ</rt></ruby>\n        <ruby>是<rt>shì</rt></ruby>\n         <ruby>第<rt>dì</rt></ruby>\n        <ruby>一<rt>yī</rt></ruby>\n        <span>。</span>\n      </div>\n      <div class=\"italian-translation\">Io sono il primo. / Io sono la prima.</div> </div>\n    <div class=\"example-item\"><div class=\"chinese-text\">\n        <ruby>她<rt>Tā </rt></ruby>\n        <ruby>是<rt>shì</rt></ruby>\n         <ruby>第<rt>dì</rt></ruby>\n        <ruby>二<rt>èr</rt></ruby>\n        <span>。</span>\n      </div>\n      <div class=\"italian-translation\">Lei è la seconda.</div></div>\n <div class=\"example-item\"><div class=\"chinese-text\">\n        <ruby>这<rt>Zhè</rt></ruby>\n        <ruby>是<rt>shì</rt></ruby>\n         <ruby>第<rt>dì</rt></ruby>\n        <ruby>一<rt>yī</rt></ruby>\n       <ruby>课<rt>kè</rt></ruby>\n        <span>。</span>\n      </div>\n      <div class=\"italian-translation\">Questa è la prima lezione.</div></div>\n</div>\n\n\n<div class=\"note-box\">\n    <span class=\"note-box-title\">💡 Attenzione</span>\n    <p class=\"text-md\">一  da solo significa \"uno\".\n<br>\n第一  significa \"primo\".\n<br>\nIl pezzettino 第 cambia il significato del numero.</p>\n</div>"},{"label":"Capitolo 3","title":"小 xiǎo, il piccolo pezzettino davanti","body":"<div class=\"description-box\"><div class=\"description-label\">Descrizione</div><p class=\"description-text\">小 è un prefisso: si mette davanti a una parola e la rende piccola, tenera o familiare. Non sta quasi mai da solo: accompagna la parola che segue.</p></div>\n<div class=\"formula-box\"><div class=\"formula-label\">Formula</div><div class=\"formula-content\">小 + parola = parola piccola / tenera</div></div>\n\n<div style=\"max-width:640px;margin:28px auto;background:#f4efe4;border:2px solid #8a7a68;border-radius:28px;padding:26px;position:relative;box-shadow:0 8px 18px rgba(90,75,55,.14)\"><div style=\"position:absolute;left:52px;bottom:-18px;width:32px;height:32px;background:#f4efe4;border-right:2px solid #8a7a68;border-bottom:2px solid #8a7a68;transform:rotate(45deg)\"></div><div style=\"font-size:18px;font-weight:700;color:#6b5540\">Ehilà!</div><p style=\"font-size:22px;line-height:1.7;color:#3d2c1e;margin:10px 0 0\">小猫</p><p style=\"font-size:17px;line-height:1.6;color:#5c4938;margin:8px 0 0\">xiǎo māo</p><p style=\"font-size:17px;line-height:1.6;color:#5c4938;margin:6px 0 0\">gattino</p></div>\n<div style=\"max-width:520px;margin:28px auto;background:repeating-linear-gradient(180deg,#f6efb8 0,#f6efb8 42px,#b9d8cf 43px,#f6efb8 44px);border:1px solid #d8cfa0;border-radius:4px 14px 90px 8px;padding:54px 30px 38px;transform:rotate(-3deg);box-shadow:-3px 6px 14px rgba(80,70,40,.18);position:relative;text-align:center\"><div style=\"position:absolute;top:14px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fc8ee,#4a86c5 65%,#2f639c);box-shadow:-3px 6px 6px rgba(60,60,60,.25)\"></div><div style=\"font-size:18px;font-weight:700;color:#8a4a6b\">Attenzione:</div><p style=\"font-size:17px;line-height:1.7;color:#5c4a3a;margin:10px 0 0\"> 小 non vuol dire solo \"piccolo di misura\". Spesso è affetto: 小朋友 è \"bambino\", non \"piccolo amico\" parola per parola.</p></div>\n\n\n<div style=\"margin:24px auto;background:repeating-linear-gradient(180deg,#fdfbf3 0,#fdfbf3 31px,#cfdde8 32px);border:1px solid #d6cbb9;border-left:5px solid #c98a8a;border-radius:8px;padding:26px 28px;box-shadow:0 8px 18px rgba(90,75,55,.12)\"><div style=\"font-size:18px;font-weight:700;color:#6b4a2f\">Esempi con 小 xiǎo</div><p style=\"font-size:17px;line-height:1.9;color:#4a3a2c;margin:10px 0 0\">Guarda come 小 cambia la parola che segue:</p><p style=\"font-size:16px;line-height:1.8;color:#5c4938;margin:12px 0 0\"><strong>Esempi:</strong><br>• <strong style=\"font-size:19px;color:#243447\">小狗</strong> · <em>xiǎo gǒu</em> · cagnolino<br>• <strong style=\"font-size:19px;color:#243447\">小孩子</strong> · <em>xiǎo háizi</em> · bambino piccolo<br>• <strong style=\"font-size:19px;color:#243447\">小书</strong> · <em>xiǎo shū</em> · libricino</p></div>\n\n<div style=\"margin:24px auto;background:#f7f3e8;border:1px solid #d6cbb9;border-left:6px solid #9c7a54;border-radius:10px;padding:22px\"><div style=\"font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#9c7a54;font-weight:700\">Riassunto regole</div><ul style=\"margin:12px 0 0;padding-left:20px;font-size:17px;line-height:1.8;color:#3d2c1e\"><li>小 davanti = piccolo, tenero, familiare.</li>"},{"label":"Capitilo 4","title":"们 men, il pezzettino che fa diventare tante le persone","body":"<div class=\"description-box\"><div class=\"description-label\">Descrizione</div><p class=\"description-text\">们 è un suffisso: si mette dopo una parola che indica una persona e dice che le persone sono più di una. È un po' come il nostro plurale, ma solo per le persone.</p></div>\n<div class=\"formula-box\"><div class=\"formula-label\">Formula</div><div class=\"formula-content\">parola di persona + 们 = più persone</div></div>\n<div style=\"max-width:640px;margin:28px auto;background:#f4efe4;border:2px solid #8a7a68;border-radius:28px;padding:26px 30px;position:relative;box-shadow:0 8px 18px rgba(90,75,55,.12)\"><div style=\"font-size:18px;font-weight:700;color:#6b4a2f;margin-bottom:12px\">Esempio</div><div style=\"font-size:34px;line-height:1.3;color:#3f3429\">我们</div><div style=\"font-size:20px;line-height:1.6;color:#5c4938\">wǒmen</div><div style=\"font-size:20px;line-height:1.6;color:#5c4938\">noi</div><div style=\"position:absolute;left:72px;bottom:-18px;width:32px;height:32px;background:#f4efe4;border-right:2px solid #8a7a68;border-bottom:2px solid #8a7a68;transform:rotate(45deg)\"></div></div>\n<div style=\"max-width:520px;margin:28px auto;background:repeating-linear-gradient(180deg,#f6efb8 0,#f6efb8 31px,#d9e6ee 32px);border-radius:4px 28px 36px 6px;padding:34px 30px 28px;transform:rotate(-1.2deg);box-shadow:0 12px 24px rgba(90,75,55,.18);position:relative;text-align:center\"><div style=\"position:absolute;top:14px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3ff,#4a90d9 65%,#2f6fb2);box-shadow:0 3px 6px rgba(0,0,0,.25)\"></div><div style=\"font-size:20px;font-weight:700;color:#8a3b4f;margin:18px 0 10px\">Attenzione</div><p style=\"font-size:19px;line-height:1.75;color:#4a3f35;margin:0\">们 si usa solo per le persone. Per le cose non si usa: non si dice 书们 per dire “libri”.</p></div>\n<div style=\"margin:24px auto;max-width:640px\"><table style=\"width:100%;border-collapse:collapse;background:#fffdf7;border:1px solid #d6cbb9;font-size:18px;color:#4a3f35\"><thead><tr><th style=\"text-align:left;padding:10px 14px;background:#f4efe4;border:1px solid #d6cbb9\">Ideogrammi</th><th style=\"text-align:left;padding:10px 14px;background:#f4efe4;border:1px solid #d6cbb9\">Pinyin</th><th style=\"text-align:left;padding:10px 14px;background:#f4efe4;border:1px solid #d6cbb9\">Italiano</th></tr></thead><tbody><tr><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">你们</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">nǐmen</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">voi</td></tr><tr><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">他们</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">tāmen</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">loro</td></tr><tr><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">老师们</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">lǎoshīmen</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">insegnanti</td></tr><tr><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">朋友们</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">péngyoumen</td><td style=\"padding:10px 14px;border:1px solid #d6cbb9\">amici / amiche</td></tr></tbody></table></div>\n<div style=\"margin:24px auto;background:repeating-linear-gradient(180deg,#fdfbf3 0,#fdfbf3 31px,#cfdbe8 32px);border:1px solid #d6cbb9;border-left:5px solid #c98a8a;border-radius:8px;padding:26px 28px;box-shadow:0 8px 18px rgba(90,75,55,.12)\"><div style=\"font-size:18px;font-weight:700;color:#6b4a2f\">✎</div><p style=\"font-size:18px;line-height:1.9;color:#4a3f35;margin:12px 0 0\"><strong>Esempi:</strong><br>• 我们去学校。 - Wǒmen qù xuéxiào. - Noi andiamo a scuola.<br>• 他们是学生。 - Tāmen shì xuésheng. - Loro sono studenti.</p></div>\n<div style=\"margin:24px auto;background:#f7f3e8;border:1px solid #d6cbb9;border-left:6px solid #9c7a4a;border-radius:8px;padding:24px 28px\"><div style=\"font-size:15px;font-weight:700;letter-spacing:.12em;color:#8a6a3f;text-transform:uppercase;margin-bottom:12px\">Riassunto regole</div><ul style=\"font-size:18px;line-height:1.8;color:#4a3f35;margin:0;padding-left:22px\"><li>们 dopo una persona = più persone.</li></ul></div>"},{"label":"Capitolo 5","title":"边 biān, il pezzettino del lato","body":"<div class=\"description-box\"><div class=\"description-label\">Descrizione</div><p class=\"description-text\">边 è un suffisso: si mette dopo una parola di posizione e ci dice da che lato si trova una cosa: sopra, sotto, dentro, fuori, a sinistra, a destra.</p></div>\n<div class=\"formula-box\"><div class=\"formula-label\">Formula</div><div class=\"formula-content\">parola di posizione + 边 = lato / parte</div></div>\n<div style=\"max-width:640px;margin:28px auto;background:#f4efe4;border:2px solid #8a7a68;border-radius:28px;padding:26px;position:relative;box-shadow:0 8px 18px rgba(90,75,55,.14)\"><div style=\"position:absolute;left:52px;bottom:-18px;width:32px;height:32px;background:#f4efe4;border-right:2px solid #8a7a68;border-bottom:2px solid #8a7a68;transform:rotate(45deg)\"></div><div style=\"font-size:18px;font-weight:700;color:#6b5540\">Esempio</div><p style=\"font-size:22px;line-height:1.7;color:#3d2c1e;margin:10px 0 0\">猫在桌子下边。</p><p style=\"font-size:17px;line-height:1.6;color:#5c4938;margin:8px 0 0\">Māo zài zhuōzi xiàbian.</p><p style=\"font-size:17px;line-height:1.6;color:#5c4938;margin:6px 0 0\">Il gatto è sotto il tavolo.</p></div>\n\n<div style=\"max-width:520px;margin:28px auto;background:repeating-linear-gradient(180deg,#f6efb8 0,#f6efb8 42px,#b9d8cf 43px,#f6efb8 44px);border:1px solid #d8cfa0;border-radius:4px 14px 90px 8px;padding:54px 30px 38px;transform:rotate(-3deg);box-shadow:-3px 6px 14px rgba(80,70,40,.18);position:relative;text-align:center\"><div style=\"position:absolute;top:14px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fc8ee,#4a86c5 65%,#2f639c);box-shadow:-3px 6px 6px rgba(60,60,60,.25)\"></div><div style=\"font-size:18px;font-weight:700;color:#8a4a6b\">Attenzione</div><p style=\"font-size:17px;line-height:1.7;color:#5c4a3a;margin:10px 0 0\">in queste parole 边 si pronuncia piano, senza un tono forte: shàngbian, xiàbian, lǐbian, wàibian.</p></div>\n\n<div class=\"grammar-table-wrapper\">\n    <table class=\"grammar-table\">\n        <thead>\n            <tr><th>Ideogrammi</th><th>Pinyin</th><th>Italiano</th></tr>\n        </thead>\n        <tbody>\n            <tr><td>上边</td><td>shàngbian</td><td>sopra</td></tr>\n            <tr><td>下边</td><td>xiàbian</td><td>sotto</td></tr>\n <tr><td>里边</td><td>lǐbian</td><td>dentro</td></tr>\n <tr><td>外边</td><td>wàibian </td><td>fuori</td></tr>\n <tr><td>左边</td><td>zuǒbian</td><td>a sinistra, lato sinistro</td></tr>\n <tr><td>右边 </td><td> zuǒbian </td><td>| a destra, lato destro</td></tr>\n        </tbody>\n    </table>\n</div>\n<div style=\"margin:24px auto;background:repeating-linear-gradient(180deg,#fdfbf3 0,#fdfbf3 31px,#cfdde8 32px);border:1px solid #d6cbb9;border-left:5px solid #c98a8a;border-radius:8px;padding:26px 28px;box-shadow:0 8px 18px rgba(90,75,55,.12)\"><div style=\"font-size:18px;font-weight:700;color:#6b4a2f\"></div><p style=\"font-size:16px;line-height:1.8;color:#5c4938;margin:12px 0 0\"><strong>Esempi:</strong><br>• 书在桌子上边。- Shū zài zhuōzi shàngbian.- Il libro è sopra il tavolo.<br>• 朋友在外边。-\nPéngyou zài wàibian. -\nL'amico è fuori. / L'amica è fuori.</p></div>\n<div style=\"margin:24px auto;background:#f7f3e8;border:1px solid #d6cbb9;border-left:6px solid #9c7a54;border-radius:10px;padding:22px\"><div style=\"font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#9c7a54;font-weight:700\">Riassunto regole</div><ul style=\"margin:12px 0 0;padding-left:20px;font-size:17px;line-height:1.8;color:#3d2c1e\"><li>边 dopo una posizione = il lato dove sta una cosa.</li>"}]};
+        let currentIdx = 0;
+        function render() {
+            const toc = document.getElementById('toc-container');
+            toc.innerHTML = '';
+            state.chapters.forEach((ch, i) => {
+                const div = document.createElement('div');
+                div.className = 'sidebar-item ' + (i === currentIdx ? 'active' : '');
+                div.innerHTML = '<div class="text-[9px] uppercase tracking-widest opacity-40 font-bold mb-1">'+ch.label+'</div><div class="text-xs font-semibold tracking-tight">'+ch.title+'</div>';
+                div.onclick = () => { currentIdx = i; render(); if(window.innerWidth < 1024) toggleSidebar(); };
+                toc.appendChild(div);
+            });
+            const cur = state.chapters[currentIdx];
+            document.getElementById('display-ch-label').innerText = cur.label;
+            document.getElementById('display-ch-title').innerText = cur.title;
+            document.getElementById('display-ch-body').innerHTML = cur.body;
+            document.getElementById('nav-counter').innerText = (currentIdx + 1) + ' / ' + state.chapters.length;
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            document.getElementById('btn-next').disabled = currentIdx === state.chapters.length - 1;
+        }
+        function changeChapter(dir) { currentIdx += dir; render(); document.querySelector('main').scrollTo(0,0); }
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('sidebar-overlay').classList.toggle('hidden'); }
+        window.onload = render;
+  <!-- Script Web Speech API -->
+   
+        function leggiTesto() {
+            // Seleziona solo il testo dei caratteri cinesi dal tag ruby
+            const testo = document.getElementById('testo-cinese').childNodes[0].nodeValue.trim();
+            
+            // Crea l'oggetto audio
+            const audio = new SpeechSynthesisUtterance(testo);
+            
+            // Imposta la voce al cinese mandarino
+            audio.lang = 'zh-CN'; 
+            
+            // Opzionale: rallenta leggermente la voce (1 è il default)
+            audio.rate = 0.8; 
+            
+            // Riproduci l'audio
+            window.speechSynthesis.speak(audio);
+        }
+    </script>
+</body>
+</html>
