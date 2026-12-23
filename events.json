@@ -4,7 +4,7 @@
     "date": "2026-12-23",
     "title": "Il Natale",
     "description": "Le festività nataizie",
-    "category": "cultura",
+    "category": "notizie",
     "link": "https://lingua-cinese.vercel.app/blog.html"
   },
   {
@@ -15,11 +15,20 @@
     "category": "video",
     "link": "https://lingua-cinese.vercel.app/frame/mike-cina2.html"
   },
+  {
      "id": 3,
     "date": "2026-12-23",
     "title": "HSK 1",
     "description": "Grammatica",
     "category": "grammatica",
     "link": "https://lingua-cinese.vercel.app/grammatica-base.html"
+  },
+    {
+     "id": 4,
+    "date": "2026-12-23",
+    "title": "Blog",
+    "description": "Nuovi podcast",
+    "category": "notizie",
+    "link": "https://cronaca-quotidiana.netlify.app/"
   }
 ]
