@@ -2174,85 +2174,12 @@
           speakText(card.hanzi);
         }
     
-        /* ==========================================================================
-           0. CARICAMENTO FRASE DEL GIORNO DA JSON (sticker-frase.json)
-           ========================================================================== */
-        let currentQuoteData = {
-          title: "frase del giorno",
-          hanzi: "千里之行，始于足下.",
-          pinyin: "Qiān lǐ zhī xíng, shǐ yú zú xià.",
-          translation: "Un viaggio di mille miglia comincia con un solo passo.",
-          author: "Laozi · 老子"
-        };
-    
-        // Dizionario contestuale di traduzioni e autori per le citazioni cinesi
-        const quoteTranslations = {
-          "千里之行，始于足下.": {
-            translation: "Un viaggio di mille miglia comincia con un solo passo.",
-            author: "Laozi · 老子"
-          },
-          "千里之行，始于足下": {
-            translation: "Un viaggio di mille miglia comincia con un solo passo.",
-            author: "Laozi · 老子"
-          },
-          "温故而知新": {
-            translation: "Rivedere il vecchio per comprendere il nuovo.",
-            author: "Confucio · 論語"
-          },
-          "学而不思则罔，思而不学则殆。": {
-            translation: "Studiare senza riflettere è vano; riflettere senza studiare è pericoloso.",
-            author: "Confucio · 孔子"
-          },
-          "读书百遍，其义自见。": {
-            translation: "Leggi un libro cento volte e il suo significato apparirà spontaneamente.",
-            author: "Proverbio Cinese"
-          }
-        };
-    
-        async function loadQuoteSticker() {
-          try {
-            const res = await fetch('./sticker-frase.json', { cache: 'no-store' });
-            if (!res.ok) throw new Error('File sticker-frase.json non raggiungibile via fetch');
-            const data = await res.json();
-            const item = Array.isArray(data) ? data[0] : data;
-            
-            if (item && item.hanzi) {
-              currentQuoteData.title = item.title || "Frase del giorno";
-              currentQuoteData.hanzi = item.hanzi;
-              currentQuoteData.pinyin = item.pinyin || "";
-              
-              const rawHanzi = item.hanzi.trim();
-              const cleanHanzi = rawHanzi.replace(/[.。!！]/g, '');
-              const mapped = quoteTranslations[rawHanzi] || quoteTranslations[cleanHanzi];
-              
-              currentQuoteData.translation = item.translation || item.traduzione || item.meaning || (mapped ? mapped.translation : "Massima e proverbio tradizionale cinese.");
-              currentQuoteData.author = item.author || item.autore || (mapped ? mapped.author : "Proverbio Cinese");
-            }
-          } catch (err) {
-            console.info('Utilizzo frase predefinita o locale:', err.message);
-          } finally {
-            updateQuoteUI();
-          }
-        }
-    
-        function updateQuoteUI() {
-          const labelEl = document.getElementById('quoteLabel');
-          const hanziEl = document.getElementById('quoteHanzi');
-          const pinyinEl = document.getElementById('quotePinyin');
-          const transEl = document.getElementById('quoteTranslation');
-          const authorEl = document.getElementById('quoteAuthor');
-    
-          if (labelEl) labelEl.textContent = currentQuoteData.title || "Frase del giorno";
-          if (hanziEl) hanziEl.textContent = currentQuoteData.hanzi;
-          if (pinyinEl) pinyinEl.textContent = currentQuoteData.pinyin;
-          if (transEl) transEl.textContent = currentQuoteData.translation;
-          if (authorEl) authorEl.textContent = currentQuoteData.author;
-        }
     
         function speakQuote() {
-          if (currentQuoteData && currentQuoteData.hanzi) {
-            speakText(currentQuoteData.hanzi);
-          }
+          const hanziEl = document.getElementById('quoteHanzi');
+                if (hanziEl && hanziEl.textContent.trim()) {
+                  speakText(hanziEl.textContent.trim());
+                }
         }
     
         /* ==========================================================================
@@ -2562,7 +2489,6 @@ function applyFilters() {
     
         // Inizializzazioni al caricamento
         document.addEventListener('DOMContentLoaded', () => {
-          loadQuoteSticker();
           renderFlashcard();
           renderCalendar();
         });
