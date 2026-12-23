@@ -1,16 +1,16 @@
 [
   {
     "tag": "Festività",
-    "title": "中秋节",
-    "description": "La Festa di metà autunno",
+    "title": "雪节",
+    "description": "festival della neve",
     "date": "Oggi",
     "link": "blog.html"
   },
   {
-    "tag": "Dolce tradizionale",
-    "title": "MoonCake",
-    "description": "La ricetta della torta lunare",
-    "date": "Recente",
+    "tag": "Feste",
+    "title": "元宵节",
+    "description": "Il Festival Delle Lanterne",
+    "date": "Oggi",
     "link": "blog.html"
   }
 ]
