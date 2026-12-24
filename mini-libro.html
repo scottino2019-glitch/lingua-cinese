@@ -7,13 +7,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Mini-libro cinese</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;padding:0;background:transparent}
-.mlc{--fs:19px;--paper:#f4e9d2;--ink:#3a2c1e;--muted:#7a6448;--line:#d8c6a2;--note:#eadfc2;
+.mlc{--fs:16px;--paper:#f4e9d2;--ink:#3a2c1e;--muted:#7a6448;--line:#d8c6a2;--note:#eadfc2;
 width:100%;margin:0;background:#43301f;border:2px solid #5c3e2b;border-radius:18px;
 overflow:hidden;color:#f0dfc0;
 font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left}
@@ -36,48 +37,51 @@ font-size:12.5px;font-weight:700;padding:7px 10px;min-height:36px}
 .mlc-tbtn{border:1px solid #5c3e2b;background:#2c1e11}
 .mlc-group button[aria-pressed='true'],.mlc-tbtn[aria-pressed='true']{background:#d4af37;color:#2c1e11}
 .mlc-zoomval{font-size:12.5px;font-weight:800;color:#e5c17e;min-width:40px;text-align:center}
-.mlc-stage{padding:14px;background:#33241a}
+.mlc-stage{padding:10px;background:#33241a}
 .mlc-spread{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);
-border-radius:16px;padding:28px 22px 18px}
-.mlc-ribbon{position:absolute;top:0;right:34px;width:24px;height:74px;z-index:2;
+border-radius:16px;padding:20px 18px 14px}
+.mlc-ribbon{position:absolute;top:0;right:20px;width:22px;height:64px;z-index:2;
 background:linear-gradient(180deg,#a02c3a,#b23a47 60%,#8c2431);border-radius:0 0 5px 5px;
-box-shadow:0 5px 10px rgba(60,30,10,.35);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px}
+box-shadow:0 5px 10px rgba(60,30,10,.35);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
 .mlc-ribbon::after{content:'';width:9px;height:9px;border-radius:50%;background:#e5c17e;border:1px solid #c9a24d}
 .mlc-ribbon[hidden]{display:none}
 .mlc-title{font-family:'Noto Serif SC',Georgia,serif;font-weight:600;text-align:center;
-font-size:27px;line-height:1.3;margin:0 34px 4px;color:var(--ink)}
+font-size:24px;line-height:1.25;margin:0 44px 2px;color:var(--ink)}
 .mlc-quote{text-align:center;font-family:'Noto Serif SC',Georgia,serif;font-style:italic;
-color:var(--muted);font-size:16px;margin:0 52px 20px;line-height:1.5;white-space:pre-line}
+color:var(--muted);font-size:14.5px;margin:0 46px 14px;line-height:1.4;white-space:pre-line}
 .mlc-quote:empty{display:none}
 .mlc-cols{display:grid}
-.mlc-col h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-weight:800}
+.mlc-col h3{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line);font-weight:800}
 .mlc-zh{font-family:'Noto Serif SC','Songti SC','PingFang SC','Microsoft YaHei',serif;
-font-size:calc(var(--fs)*1.18);line-height:1.9;white-space:pre-line;word-break:break-word}
-.mlc-right{margin-top:22px}
-.mlc-block+.mlc-block{margin-top:22px}
-.mlc-py{font-size:calc(var(--fs)*.92);line-height:1.85;color:#6b4a22;white-space:pre-line;font-weight:600}
-.mlc-it{font-size:var(--fs);line-height:1.75;white-space:pre-line}
-.mlc-note{margin-top:22px;background:var(--note);border:1px solid var(--line);border-radius:12px;
-padding:11px 13px;font-size:14px;line-height:1.6;white-space:pre-line}
+font-size:calc(var(--fs)*1.12);line-height:1.62;white-space:pre-line;word-break:break-word}
+.mlc-right{margin-top:16px}
+.mlc-block+.mlc-block{margin-top:16px}
+.mlc-py{font-size:calc(var(--fs)*.94);line-height:1.55;color:#6b4a22;white-space:pre-line;font-weight:600}
+.mlc-it{font-size:var(--fs);line-height:1.55;white-space:pre-line}
+.mlc-note{margin-top:16px;background:var(--note);border:1px solid var(--line);border-radius:12px;
+padding:9px 11px;font-size:13.5px;line-height:1.5;white-space:pre-line}
 .mlc-note:empty{display:none}.mlc-note b{color:#8a5a1d}
 .mlc-pagenum{text-align:center;font-family:'Noto Serif SC',Georgia,serif;color:var(--muted);
-font-size:13px;margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+font-size:12.5px;margin-top:16px;padding-top:9px;border-top:1px solid var(--line)}
 .mlc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;
 background:linear-gradient(90deg,#382818,#46321f 55%,#382818);border-top:1px solid #5c3e2b}
 .mlc-nav{display:inline-flex;align-items:center;gap:6px;border:1px solid #6b4a2e;background:#2c1e11;
 color:#f0dfc0;border-radius:12px;padding:9px 16px;font-weight:700;font-size:14px;min-height:42px}
 .mlc-nav:disabled{opacity:.32;cursor:default}
-.mlc-dots{display:flex;align-items:center;justify-content:center;gap:7px}
-.mlc-dots i{width:9px;height:9px;border-radius:50%;background:#6b4a2e;display:block}
-.mlc-dots i.on{background:#d4af37;transform:scale(1.25)}
+.mlc-dots{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.mlc-dots button{width:34px;height:34px;min-height:34px;border-radius:50%;border:1px solid #6b4a2e;
+background:#2c1e11;color:#cdbb98;font-weight:800;font-size:13.5px;padding:0}
+.mlc-dots button.on{background:#d4af37;color:#2c1e11;border-color:#d4af37}
 .mlc-footlabel{font-size:13px;color:#cdbb98;font-weight:600;text-align:center;margin-top:3px}
+@media(min-width:640px){.mlc-stage{padding:14px}.mlc-spread{padding:24px 28px 16px}}
 @media(min-width:720px){.mlc-cols{grid-template-columns:1fr 1fr;position:relative}
-.mlc-cols::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:34px;transform:translateX(-50%);
+.mlc-cols::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);
 background:linear-gradient(90deg,transparent,rgba(90,60,25,.20),transparent);pointer-events:none}
-.mlc-colzh{padding-right:30px}.mlc-right{padding-left:30px;margin-top:0}
-.mlc-spread{padding:32px 34px 20px}}
-@media(max-width:560px){.mlc-title{font-size:22px}.mlc-stage{padding:10px}}
+.mlc-colzh{padding-right:22px}.mlc-right{padding-left:22px;margin-top:0}}
+@media(max-width:560px){.mlc-stage{padding:9px}.mlc-spread{padding:18px 16px 13px}
+.mlc-ribbon{right:18px}.mlc-title{font-size:20px;margin-left:42px;margin-right:42px}
+.mlc-quote{font-size:13.5px;margin-left:44px;margin-right:44px}}
 </style>
 </head>
 <body>
@@ -86,7 +90,7 @@ background:linear-gradient(90deg,transparent,rgba(90,60,25,.20),transparent);poi
     <div class="mlc-brand"><div class="mlc-seal" aria-hidden="true">书</div><div><small class="mlc-kicker">Mini-libro</small><strong class="mlc-headtitle">Caricamento…</strong></div></div>
     <div class="mlc-tools">
       <div class="mlc-group" role="group" aria-label="Tinta della carta"><button type="button" data-tone-btn="pergamena" aria-pressed="true">Pergamena</button><button type="button" data-tone-btn="avorio" aria-pressed="false">Avorio</button><button type="button" data-tone-btn="seppia" aria-pressed="false">Seppia</button></div>
-      <div class="mlc-group" role="group" aria-label="Grandezza del testo"><button type="button" data-act="zout" aria-label="Testo più piccolo">A−</button><span class="mlc-zoomval">19px</span><button type="button" data-act="zin" aria-label="Testo più grande">A+</button></div>
+      <div class="mlc-group" role="group" aria-label="Grandezza del testo"><button type="button" data-act="zout" aria-label="Testo più piccolo">A−</button><span class="mlc-zoomval">16px</span><button type="button" data-act="zin" aria-label="Testo più grande">A+</button></div>
       <button type="button" class="mlc-tbtn" data-act="py" aria-pressed="true">Pinyin</button><button type="button" class="mlc-tbtn" data-act="it" aria-pressed="true">Italiano</button><button type="button" class="mlc-tbtn" data-act="ribbon" aria-pressed="true">Segnalibro</button>
     </div>
   </div>
@@ -104,7 +108,7 @@ background:linear-gradient(90deg,transparent,rgba(90,60,25,.20),transparent);poi
     </div>
     <div class="mlc-pagenum"></div>
   </div></div>
-  <div class="mlc-foot"><button type="button" class="mlc-nav" data-act="prev" disabled>← Indietro</button><div><div class="mlc-dots" aria-hidden="true"></div><div class="mlc-footlabel"></div></div><button type="button" class="mlc-nav" data-act="next" disabled>Avanti →</button></div>
+  <div class="mlc-foot"><button type="button" class="mlc-nav" data-act="prev" disabled>← Indietro</button><div><div class="mlc-dots" role="group" aria-label="Pagine del libretto"></div><div class="mlc-footlabel"></div></div><button type="button" class="mlc-nav" data-act="next" disabled>Avanti →</button></div>
 </div>
 <script>
 (function(){
@@ -116,7 +120,7 @@ var LABELS={
 storia:{badge:'Storia',zh:'Testo in cinese',it:'Italiano'},
 regola:{badge:'Regola',zh:'Esempi in cinese',it:'La regola in italiano'},
 dialogo:{badge:'Dialogo',zh:'Dialogo in cinese',it:'Dialogo in italiano'}};
-var DATA=null,page=0,zoom=19,showPy=true,showIt=true,ribbon=true;
+var DATA=null,page=0,zoom=16,showPy=true,showIt=true,ribbon=true;
 function render(){
 if(!DATA)return;
 var L=LABELS[DATA.type]||LABELS.storia;
@@ -132,10 +136,10 @@ q('.mlc-blockpy').style.display=showPy?'':'none';
 q('.mlc-blockit').style.display=showIt?'':'none';
 q('.mlc-note').innerHTML=p.note?'<b>Nota \u00b7 </b>'+esc(p.note):'';
 q('.mlc-pagenum').textContent='\u2014 Pagina '+(page+1)+' di '+DATA.pages.length+' \u2014';
-q('.mlc-footlabel').textContent='Pagina '+(page+1)+' di '+DATA.pages.length;
+q('.mlc-footlabel').textContent='Pagina '+(page+1)+' di '+DATA.pages.length+(DATA.updated?' · aggiornato il '+DATA.updated:'');
 q('[data-act=prev]').disabled=page===0;
 q('[data-act=next]').disabled=page===DATA.pages.length-1;
-var d='';for(var i=0;i<DATA.pages.length;i++)d+='<i class="'+(i===page?'on':'')+'"></i>';
+var d='';for(var i=0;i<DATA.pages.length;i++)d+='<button type="button" data-goto="'+i+'" class="'+(i===page?'on':'')+'" aria-label="Vai a pagina '+(i+1)+'">'+(i+1)+'</button>';
 q('.mlc-dots').innerHTML=d;
 root.style.setProperty('--fs',zoom+'px');q('.mlc-zoomval').textContent=zoom+'px';
 q('.mlc-ribbon').hidden=!ribbon;
@@ -148,20 +152,25 @@ for(var j=0;j<tb.length;j++)tb[j].setAttribute('aria-pressed',String(tb[j].getAt
 root.addEventListener('click',function(e){
 var b=e.target.closest('button');if(!b)return;
 if(b.hasAttribute('data-tone-btn')){root.setAttribute('data-tone',b.getAttribute('data-tone-btn'));render();return;}
+if(b.hasAttribute('data-goto')&&DATA){page=Number(b.getAttribute('data-goto'));render();return;}
 var act=b.getAttribute('data-act');
 if(act==='prev'&&DATA&&page>0)page--;
 else if(act==='next'&&DATA&&page<DATA.pages.length-1)page++;
-else if(act==='zin')zoom=Math.min(26,zoom+1);
-else if(act==='zout')zoom=Math.max(15,zoom-1);
+else if(act==='zin')zoom=Math.min(24,zoom+1);
+else if(act==='zout')zoom=Math.max(14,zoom-1);
 else if(act==='py')showPy=!showPy;
 else if(act==='it')showIt=!showIt;
 else if(act==='ribbon')ribbon=!ribbon;
 render();
 });
-var src='mini-libro.json';
-fetch(src,{cache:'no-cache'})
+/* Anti-cache: indirizzo sempre nuovo + no-store, cosi' il browser
+   e Vercel danno sempre il JSON appena caricato, mai la copia vecchia. */
+var src='mini-libro.json?v='+Date.now();
+fetch(src,{cache:'no-store'})
 .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
 .then(function(d){
+if(Array.isArray(d))d={type:'storia',title:'',pages:d};
+if(d&&!Array.isArray(d.pages)&&(d.zh||d.py||d.it))d.pages=[{zh:d.zh||'',py:d.py||'',it:d.it||'',note:d.note||''}];
 if(!d||!Array.isArray(d.pages)||!d.pages.length)throw new Error('JSON senza pages');
 DATA=d;page=0;render();
 })
