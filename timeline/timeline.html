@@ -63,33 +63,35 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: var(--surface);
-      border-bottom: 2px solid var(--ink);
+      background-color: #14507a;
+      border-bottom: 3px solid #f4a261;
     }
 
     .header-inner {
-      height: 68px;
+      min-height: 52px;
+      flex-wrap: wrap;
+      padding: 6px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 10px;
     }
 
     .brand {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: clamp(18px, 5vw, 24px);
       font-weight: 700;
-      color: var(--ink);
+      color: #ffffff;
       text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
+      white-space: normal;
+      flex-shrink: 1;
       line-height: 1;
     }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 10px;
     }
 
     .nav a,
@@ -121,10 +123,10 @@
       font-size: 14.5px;
       font-weight: 600;
       color: #ffffff;
-      background-color: var(--ink);
+      background-color: #ffffff;
       text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
+      white-space: normal;
+      flex-shrink: 1;
     }
 
     .btn-header:hover {
@@ -532,7 +534,7 @@
     .card-body {
       padding: 24px;
       display: grid;
-      gap: 24px;
+      gap: 10px;
     }
 
     .card-body.has-image {
@@ -543,7 +545,7 @@
     .entry-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: clamp(18px, 5vw, 24px);
       font-weight: 700;
       line-height: 1.2;
       color: var(--ink);
@@ -1020,13 +1022,14 @@
       function renderHeaderMeta() {
         var title = state.meta.title || 'La Gazzetta del Panda';
         document.getElementById('brand-name').textContent = title;
-        document.getElementById('footer-brand').textContent = title;
+        var fb=document.getElementById('footer-brand'); if(fb) fb.textContent = title;
         if (state.meta.subtitle) {
-          document.getElementById('hero-subtitle').textContent = state.meta.subtitle;
+          var hs=document.getElementById('hero-subtitle'); if(hs) hs.textContent = state.meta.subtitle;
         }
         document.title = title + ' — Notizie dalla Cina';
 
         var bar = document.getElementById('summary-bar');
+        if (!bar) return;
         bar.textContent = '';
 
         var cats = getAvailableCategories();
@@ -1068,6 +1071,7 @@
 
       function renderCategoriesGrid() {
         var grid = document.getElementById('categories-grid');
+        if (!grid) return;
         grid.textContent = '';
 
         var counts = {};
