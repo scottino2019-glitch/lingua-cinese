@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gazzetta del Panda — Notizie dalla Cina</title>
+  <meta
+    name="description"
+    content="La Gazzetta del Panda: notizie, cultura, vocaboli e grammatica cinese in ordine cronologico."
+  />
+  <style>
+    :root {
+      --canvas: #eceef0;
+      --surface: #ffffff;
+      --surface-bar: #f3f4f6;
+      --border: #9ca3af;
+      --border-light: #d1d5db;
+      --ink: #111111;
+      --ink-body: #1f2937;
+      --ink-muted: #374151;
+      --link: #0b4f8a;
+      --link-hover: #073862;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--canvas);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--surface);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a,
+    .nav button {
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      padding: 0;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav a:hover,
+    .nav button:hover {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-header:hover {
+      background-color: #374151;
+    }
+
+    /* Intro masthead */
+    .intro-section {
+      padding: 32px 0 36px;
+    }
+
+    .masthead {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .masthead-body {
+      padding: 34px 36px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--link);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      margin: 14px 0 0;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      max-width: 66ch;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--ink);
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-dark:hover {
+      background-color: #374151;
+    }
+
+    .btn-neutral {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface-bar);
+      border: 1px solid var(--ink-muted);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-neutral:hover {
+      background-color: #e5e7eb;
+    }
+
+    .masthead-meta {
+      background-color: var(--surface-bar);
+      border-top: 1px solid var(--border);
+      padding: 14px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sep {
+      color: #6b7280;
+    }
+
+    /* Filter panel */
+    .timeline-section {
+      padding: 8px 0 40px;
+      scroll-margin-top: 84px;
+    }
+
+    .filter-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border: 1px solid #6b7280;
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-bar);
+    }
+
+    .tab-btn.active {
+      background-color: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--ink-muted);
+    }
+
+    .search-input::placeholder {
+      color: #4b5563;
+    }
+
+    .filter-bottom {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
+    }
+
+    .text-btn {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .text-btn:hover {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .link-reset {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Timeline groups & rows */
+    .month-group {
+      margin-bottom: 44px;
+    }
+
+    .month-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--ink);
+      padding: 14px 22px;
+      margin-bottom: 24px;
+    }
+
+    .month-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .month-count {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 112px 28px 1fr;
+      column-gap: 18px;
+    }
+
+    .date-box {
+      background-color: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 12px 10px;
+      text-align: center;
+      align-self: start;
+    }
+
+    .date-day {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-month {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .date-year {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spine-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .spine-dot {
+      width: 14px;
+      height: 14px;
+      margin-top: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background-color: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .spine-dot.expanded {
+      background-color: var(--ink);
+    }
+
+    .spine-line {
+      width: 2px;
+      flex: 1;
+      background-color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .card-wrap {
+      padding-bottom: 26px;
+    }
+
+    .card-wrap.last {
+      padding-bottom: 4px;
+    }
+
+    .entry-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .card-meta {
+      background-color: var(--surface-bar);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 14.5px;
+    }
+
+    .card-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .category-btn {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .category-btn:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .meta-location {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .meta-note {
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .mobile-date {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .card-body.has-image {
+      grid-template-columns: 1fr 260px;
+      align-items: start;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .entry-summary {
+      margin: 12px 0 0;
+      font-size: 17.5px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      max-width: 66ch;
+    }
+
+    .entry-detail {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background-color: var(--surface-bar);
+      border: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 66ch;
+    }
+
+    .entry-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-note {
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface-bar);
+      border: 1px solid var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .btn-note:hover {
+      background-color: #e5e7eb;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--link);
+      background-color: var(--surface);
+      border: 2px solid var(--link);
+      text-decoration: none;
+    }
+
+    .btn-link:hover {
+      background-color: var(--link);
+      color: #ffffff;
+    }
+
+    .entry-figure {
+      margin: 0;
+    }
+
+    .entry-figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background-color: #e5e7eb;
+    }
+
+    .entry-figure figcaption {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Categories section */
+    .categories-section {
+      padding: 28px 0 72px;
+      scroll-margin-top: 84px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cat-card {
+      font-family: var(--font-sans);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .cat-card:hover {
+      border-color: var(--ink);
+    }
+
+    .cat-card.active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .cat-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .cat-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cat-desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink-body);
+    }
+
+    .cat-card.active .cat-desc {
+      color: #e5e7eb;
+    }
+
+    .cat-card-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-card.active .cat-card-foot {
+      border-top-color: #374151;
+      color: #d1d5db;
+    }
+
+    /* Status boxes */
+    .status-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .status-box.error {
+      background-color: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+      text-align: left;
+      max-width: 720px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--surface);
+      border-top: 2px solid var(--ink);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .card-body.has-image {
+        grid-template-columns: 1fr;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .btn-header {
+        display: none;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .masthead-body,
+      .masthead-meta {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .timeline-row {
+        grid-template-columns: 18px 1fr;
+        column-gap: 12px;
+      }
+
+      .date-box {
+        display: none;
+      }
+
+      .mobile-date {
+        display: inline;
+      }
+
+      .card-meta,
+      .card-body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .entry-title {
+        font-size: 24px;
+      }
+
+      .entry-summary {
+        font-size: 16.5px;
+      }
+
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav .hide-mobile {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inizio" class="brand" id="brand-name">🐼 La Gazzetta del Panda</a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="#timeline">Timeline</a>
+        
+        <button type="button" id="nav-links-only" class="hide-mobile">Solo notizie con link</button>
+      </nav>
+      <a href="#timeline" class="btn-header">Notizie</a>
+    </div>
+  </header>
+
+  <main id="inizio">
+    <section id="timeline" class="timeline-section">
+      <div class="container">
+        <div class="filter-box">
+          <div class="filter-top">
+            <div class="filter-tabs" id="category-tabs" role="tablist" aria-label="Filtra per categoria"></div>
+            <div class="search-wrap">
+              <label for="search-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Cerca nella timeline</label>
+              <input
+                id="search-input"
+                type="search"
+                class="search-input"
+                placeholder="Cerca parole, città, temi..."
+              />
+            </div>
+          </div>
+
+          <div class="filter-bottom">
+            <div class="filter-controls">
+              <label class="checkbox-label">
+                <input type="checkbox" id="links-only-toggle" />
+                <span>Solo voci con link alla notizia</span>
+              </label>
+              <button type="button" id="sort-toggle" class="text-btn">Più recenti prima</button>
+            </div>
+            <div class="filter-controls" style="font-variant-numeric: tabular-nums;">
+              <span id="results-count">0 risultati</span>
+              <button type="button" id="reset-filters" class="text-btn link-reset" hidden>Azzera filtri</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="timeline-container">
+          <div class="status-box">Caricamento della timeline…</div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var JSON_URL = './data/timeline.json';
+
+      var DEFAULT_CATEGORIES = [
+        { name: 'Vocaboli', description: 'Parole rare, sfumature semantiche, prestiti e brevi etimologie.', color: '#0B4F8A' },
+        { name: 'Grammatica', description: 'Regole d’uso, sintassi, ortografia e dubbi ricorrenti della lingua.', color: '#0E6245' },
+        { name: 'Cultura', description: 'Libri, tipografia, archivi, arte e storie di idee.', color: '#8B1E3F' },
+        { name: 'Curiosità', description: 'Origini inattese di modi di dire, oggetti quotidiani e aneddoti storici.', color: '#9A3F00' },
+        { name: 'Tradizione', description: 'Riti locali, calendario rurale, mestieri e usanze popolari.', color: '#A3261E' },
+        { name: 'Città', description: 'Architetture minori, piazze, portici e geografia dei borghi.', color: '#0F5E6D' },
+        { name: 'Notizie', description: 'Segnalazioni brevi, mostre, iniziative culturali e aggiornamenti con link.', color: '#111111' }
+      ];
+
+      var IT_MONTHS = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+      var IT_MONTHS_SHORT = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+
+      var state = {
+        meta: { title: 'La Gazzetta del Panda', subtitle: '', updatedAt: '' },
+        entries: [],
+        category: 'Tutte',
+        query: '',
+        onlyWithLink: false,
+        sort: 'desc',
+        expanded: {}
+      };
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (typeof text === 'string') node.textContent = text;
+        return node;
+      }
+
+      function getCategoryColor(name) {
+        var lower = String(name || '').trim().toLowerCase();
+        for (var i = 0; i < DEFAULT_CATEGORIES.length; i++) {
+          if (DEFAULT_CATEGORIES[i].name.toLowerCase() === lower) {
+            return DEFAULT_CATEGORIES[i].color;
+          }
+        }
+        return '#0B4F8A';
+      }
+
+      function safeExternalUrl(raw) {
+        if (typeof raw !== 'string' || !raw.trim()) return null;
+        try {
+          var u = new URL(raw.trim());
+          return (u.protocol === 'https:' || u.protocol === 'http:') ? u.toString() : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeImageUrl(raw) {
+        if (typeof raw !== 'string' || !raw.trim()) return null;
+        var t = raw.trim();
+        if (t.indexOf('./') === 0 || t.indexOf('/') === 0) return t;
+        return safeExternalUrl(t);
+      }
+
+      function parseDateParts(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+        if (!m) return null;
+        var year = Number(m[1]);
+        var month = Number(m[2]);
+        var day = Number(m[3]);
+        if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+        return { year: year, month: month, day: day };
+      }
+
+      function formatShortDate(iso) {
+        var p = parseDateParts(iso);
+        if (!p) return String(iso || '');
+        var dd = p.day < 10 ? '0' + p.day : String(p.day);
+        return dd + ' ' + IT_MONTHS_SHORT[p.month - 1] + ' ' + p.year;
+      }
+
+      function getMonthKey(iso) {
+        var p = parseDateParts(iso);
+        if (!p) return 'Senza data';
+        var mm = p.month < 10 ? '0' + p.month : String(p.month);
+        return p.year + '-' + mm;
+      }
+
+      function formatMonthLabel(key) {
+        var m = /^(\d{4})-(\d{2})$/.exec(key);
+        if (!m) return key;
+        return IT_MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+      }
+
+      function getAvailableCategories() {
+        var seen = {};
+        var list = [];
+        for (var i = 0; i < DEFAULT_CATEGORIES.length; i++) {
+          var name = DEFAULT_CATEGORIES[i].name;
+          if (state.entries.some(function (e) { return e.category === name; })) {
+            seen[name] = true;
+            list.push(name);
+          }
+        }
+        state.entries.forEach(function (e) {
+          if (e.category && !seen[e.category]) {
+            seen[e.category] = true;
+            list.push(e.category);
+          }
+        });
+        return list;
+      }
+
+      function getFilteredEntries() {
+        var q = state.query.trim().toLowerCase();
+        var list = state.entries.filter(function (entry) {
+          if (state.category !== 'Tutte' && entry.category !== state.category) return false;
+          if (state.onlyWithLink && !safeExternalUrl(entry.link)) return false;
+          if (!q) return true;
+          var text = [
+            entry.title,
+            entry.summary,
+            entry.detail || '',
+            entry.category,
+            entry.location || '',
+            entry.noteLabel || ''
+          ].join(' ').toLowerCase();
+          return text.indexOf(q) !== -1;
+        });
+
+        list.sort(function (a, b) {
+          var cmp = String(a.date).localeCompare(String(b.date));
+          return state.sort === 'desc' ? -cmp : cmp;
+        });
+        return list;
+      }
+
+      function renderHeaderMeta() {
+        var title = state.meta.title || 'La Gazzetta del Panda';
+        document.getElementById('brand-name').textContent = title;
+        document.getElementById('footer-brand').textContent = title;
+        if (state.meta.subtitle) {
+          document.getElementById('hero-subtitle').textContent = state.meta.subtitle;
+        }
+        document.title = title + ' — Notizie dalla Cina';
+
+        var bar = document.getElementById('summary-bar');
+        bar.textContent = '';
+
+        var cats = getAvailableCategories();
+        var linked = state.entries.filter(function (e) { return Boolean(safeExternalUrl(e.link)); }).length;
+
+        function addSep() {
+          var s = el('span', 'sep', '·');
+          s.setAttribute('aria-hidden', 'true');
+          bar.appendChild(s);
+        }
+
+        bar.appendChild(el('span', '', state.entries.length + (state.entries.length === 1 ? ' voce pubblicata' : ' voci pubblicate')));
+        addSep();
+        bar.appendChild(el('span', '', cats.length + ' categorie'));
+        addSep();
+        bar.appendChild(el('span', '', linked + ' con link esterno'));
+        if (state.meta.updatedAt) {
+          addSep();
+          bar.appendChild(el('span', '', 'Aggiornamento: ' + formatShortDate(state.meta.updatedAt)));
+        }
+      }
+
+      function renderTabs() {
+        var tabs = document.getElementById('category-tabs');
+        tabs.textContent = '';
+        var all = ['Tutte'].concat(getAvailableCategories());
+        all.forEach(function (cat) {
+          var btn = el('button', 'tab-btn' + (state.category === cat ? ' active' : ''), cat);
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', state.category === cat ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.category = cat;
+            renderAll();
+          });
+          tabs.appendChild(btn);
+        });
+      }
+
+      function renderCategoriesGrid() {
+        var grid = document.getElementById('categories-grid');
+        grid.textContent = '';
+
+        var counts = {};
+        state.entries.forEach(function (e) {
+          if (!counts[e.category]) {
+            counts[e.category] = { count: 1, latest: e.date };
+          } else {
+            counts[e.category].count += 1;
+            if (e.date > counts[e.category].latest) counts[e.category].latest = e.date;
+          }
+        });
+
+        var list = DEFAULT_CATEGORIES.slice();
+        Object.keys(counts).forEach(function (name) {
+          var exists = list.some(function (c) { return c.name === name; });
+          if (!exists) {
+            list.push({
+              name: name,
+              description: 'Raccolta tematica definita nel file JSON.',
+              color: getCategoryColor(name)
+            });
+          }
+        });
+
+        list.forEach(function (cat) {
+          var info = counts[cat.name];
+          var count = info ? info.count : 0;
+          var isActive = state.category === cat.name;
+
+          var card = el('button', 'cat-card' + (isActive ? ' active' : ''));
+          card.type = 'button';
+          card.addEventListener('click', function () {
+            state.category = isActive ? 'Tutte' : cat.name;
+            renderAll();
+            document.getElementById('timeline').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          var top = el('div', 'cat-card-top');
+          var title = el('h3', 'cat-name', cat.name);
+          title.style.color = isActive ? '#FFFFFF' : cat.color;
+          top.appendChild(title);
+          top.appendChild(el('span', 'cat-count', count + (count === 1 ? ' voce' : ' voci')));
+
+          var desc = el('p', 'cat-desc', cat.description);
+
+          var foot = el('div', 'cat-card-foot');
+          foot.appendChild(el('span', '', info ? 'Ultima: ' + formatShortDate(info.latest) : 'Nessuna voce'));
+          var action = el('span', '', isActive ? 'Attiva' : 'Apri →');
+          if (!isActive) action.style.color = '#0B4F8A';
+          foot.appendChild(action);
+
+          var wrap = el('div', '');
+          wrap.appendChild(top);
+          wrap.appendChild(desc);
+          card.appendChild(wrap);
+          card.appendChild(foot);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderTimeline() {
+        var container = document.getElementById('timeline-container');
+        container.textContent = '';
+
+        var filtered = getFilteredEntries();
+        document.getElementById('results-count').textContent =
+          filtered.length + (filtered.length === 1 ? ' risultato' : ' risultati');
+
+        var hasFilters = state.category !== 'Tutte' || state.query.trim().length > 0 || state.onlyWithLink;
+        document.getElementById('reset-filters').hidden = !hasFilters;
+        document.getElementById('sort-toggle').textContent =
+          state.sort === 'desc' ? 'Più recenti prima' : 'Meno recenti prima';
+        document.getElementById('links-only-toggle').checked = state.onlyWithLink;
+
+        if (filtered.length === 0) {
+          var empty = el('div', 'status-box');
+          empty.appendChild(el('h2', 'month-title', 'Nessuna voce trovata'));
+          var p = el('p', '', 'Prova a cambiare categoria o parole di ricerca.');
+          p.style.marginTop = '10px';
+          p.style.color = '#374151';
+          empty.appendChild(p);
+          if (hasFilters) {
+            var resetBtn = el('button', 'btn-dark', 'Mostra tutte le voci');
+            resetBtn.type = 'button';
+            resetBtn.style.marginTop = '18px';
+            resetBtn.addEventListener('click', resetFilters);
+            empty.appendChild(resetBtn);
+          }
+          container.appendChild(empty);
+          return;
+        }
+
+        var groupsMap = {};
+        var groupKeys = [];
+        filtered.forEach(function (entry) {
+          var key = getMonthKey(entry.date);
+          if (!groupsMap[key]) {
+            groupsMap[key] = [];
+            groupKeys.push(key);
+          }
+          groupsMap[key].push(entry);
+        });
+
+        groupKeys.forEach(function (key) {
+          var items = groupsMap[key];
+          var group = el('div', 'month-group');
+
+          var header = el('div', 'month-header');
+          header.appendChild(el('h2', 'month-title', formatMonthLabel(key)));
+          header.appendChild(el('span', 'month-count', items.length + (items.length === 1 ? ' nota' : ' note')));
+          group.appendChild(header);
+
+          items.forEach(function (entry, idx) {
+            var isLast = idx === items.length - 1;
+            var isExpanded = Boolean(state.expanded[entry.id]);
+            var row = el('article', 'timeline-row');
+
+            // Desktop date box
+            var p = parseDateParts(entry.date);
+            var dateBox = el('div', 'date-box');
+            var timeEl = document.createElement('time');
+            timeEl.dateTime = entry.date;
+            timeEl.appendChild(el('span', 'date-day', p ? (p.day < 10 ? '0' + p.day : String(p.day)) : '—'));
+            timeEl.appendChild(el('span', 'date-month', p ? IT_MONTHS_SHORT[p.month - 1] : entry.date));
+            timeEl.appendChild(el('span', 'date-year', p ? String(p.year) : ''));
+            dateBox.appendChild(timeEl);
+            row.appendChild(dateBox);
+
+            // Vertical spine
+            var spine = el('div', 'spine-col');
+            spine.setAttribute('aria-hidden', 'true');
+            spine.appendChild(el('span', 'spine-dot' + (isExpanded ? ' expanded' : '')));
+            if (!isLast) spine.appendChild(el('span', 'spine-line'));
+            row.appendChild(spine);
+
+            // Card
+            var cardWrap = el('div', 'card-wrap' + (isLast ? ' last' : ''));
+            var card = el('div', 'entry-card');
+
+            var meta = el('div', 'card-meta');
+            var metaLeft = el('div', 'card-meta-left');
+            var catBtn = el('button', 'category-btn', entry.category);
+            catBtn.type = 'button';
+            catBtn.style.color = getCategoryColor(entry.category);
+            catBtn.addEventListener('click', function () {
+              state.category = entry.category;
+              renderAll();
+            });
+            metaLeft.appendChild(catBtn);
+
+            if (entry.location) {
+              var s1 = el('span', 'sep', '·');
+              s1.setAttribute('aria-hidden', 'true');
+              metaLeft.appendChild(s1);
+              metaLeft.appendChild(el('span', 'meta-location', entry.location));
+            }
+            if (entry.noteLabel) {
+              var s2 = el('span', 'sep', '·');
+              s2.setAttribute('aria-hidden', 'true');
+              metaLeft.appendChild(s2);
+              metaLeft.appendChild(el('span', 'meta-note', entry.noteLabel));
+            }
+            meta.appendChild(metaLeft);
+
+            var mobileDate = el('time', 'mobile-date', formatShortDate(entry.date));
+            mobileDate.dateTime = entry.date;
+            meta.appendChild(mobileDate);
+            card.appendChild(meta);
+
+            var imgUrl = safeImageUrl(entry.image);
+            var body = el('div', 'card-body' + (imgUrl ? ' has-image' : ''));
+            var mainCol = el('div', '');
+
+            mainCol.appendChild(el('h3', 'entry-title', entry.title));
+            mainCol.appendChild(el('p', 'entry-summary', entry.summary));
+
+            if (entry.detail && isExpanded) {
+              mainCol.appendChild(el('div', 'entry-detail', entry.detail));
+            }
+
+            var safeLink = safeExternalUrl(entry.link);
+            if (entry.detail || safeLink) {
+              var actions = el('div', 'entry-actions');
+              if (entry.detail) {
+                var toggleBtn = el('button', 'btn-note', isExpanded ? 'Chiudi nota ▲' : 'Leggi nota ▼');
+                toggleBtn.type = 'button';
+                toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+                toggleBtn.addEventListener('click', function () {
+                  state.expanded[entry.id] = !state.expanded[entry.id];
+                  renderTimeline();
+                });
+                actions.appendChild(toggleBtn);
+              }
+              if (safeLink) {
+                var linkEl = el('a', 'btn-link', (entry.linkLabel || 'Apri notizia') + ' ↗');
+                linkEl.href = safeLink;
+                linkEl.target = '_blank';
+                linkEl.rel = 'noopener noreferrer';
+                actions.appendChild(linkEl);
+              }
+              mainCol.appendChild(actions);
+            }
+
+            body.appendChild(mainCol);
+
+            if (imgUrl) {
+              var fig = el('figure', 'entry-figure');
+              var img = document.createElement('img');
+              img.src = imgUrl;
+              img.alt = entry.title;
+              img.loading = 'lazy';
+              img.referrerPolicy = 'no-referrer';
+              img.addEventListener('error', function () {
+                fig.style.display = 'none';
+                body.classList.remove('has-image');
+              });
+              fig.appendChild(img);
+              if (entry.imageCaption) {
+                fig.appendChild(el('figcaption', '', entry.imageCaption));
+              }
+              body.appendChild(fig);
+            }
+
+            card.appendChild(body);
+            cardWrap.appendChild(card);
+            row.appendChild(cardWrap);
+            group.appendChild(row);
+          });
+
+          container.appendChild(group);
+        });
+      }
+
+      function renderAll() {
+        renderHeaderMeta();
+        renderTabs();
+        renderTimeline();
+        renderCategoriesGrid();
+      }
+
+      function resetFilters() {
+        state.category = 'Tutte';
+        state.query = '';
+        state.onlyWithLink = false;
+        document.getElementById('search-input').value = '';
+        renderAll();
+      }
+
+      function showError(msg) {
+        var container = document.getElementById('timeline-container');
+        container.textContent = '';
+        var box = el('div', 'status-box error');
+        box.appendChild(el('h2', 'month-title', 'Dati non disponibili'));
+        var p = el('p', '', msg);
+        p.style.marginTop = '10px';
+        box.appendChild(p);
+        container.appendChild(box);
+      }
+
+      document.getElementById('search-input').addEventListener('input', function (e) {
+        state.query = e.target.value;
+        renderTimeline();
+      });
+
+      document.getElementById('links-only-toggle').addEventListener('change', function (e) {
+        state.onlyWithLink = e.target.checked;
+        renderTimeline();
+      });
+
+      document.getElementById('sort-toggle').addEventListener('click', function () {
+        state.sort = state.sort === 'desc' ? 'asc' : 'desc';
+        renderTimeline();
+      });
+
+      document.getElementById('reset-filters').addEventListener('click', resetFilters);
+
+      document.getElementById('nav-links-only').addEventListener('click', function () {
+        state.category = 'Tutte';
+        state.onlyWithLink = true;
+        renderAll();
+        document.getElementById('timeline').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      fetch(JSON_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Impossibile leggere ' + JSON_URL + ' (stato ' + res.status + ').');
+          return res.json();
+        })
+        .then(function (data) {
+          if (Array.isArray(data)) {
+            state.entries = data;
+          } else if (data && Array.isArray(data.entries)) {
+            if (data.meta && typeof data.meta === 'object') {
+              state.meta = {
+                title: data.meta.title || 'La Gazzetta del Panda',
+                subtitle: data.meta.subtitle || '',
+                updatedAt: data.meta.updatedAt || ''
+              };
+            }
+            state.entries = data.entries;
+          } else {
+            throw new Error('Il file JSON deve contenere la lista "entries".');
+          }
+          renderAll();
+        })
+        .catch(function (err) {
+          showError(err && err.message ? err.message : 'Errore nel caricamento di data/timeline.json.');
+        });
+    })();
+  </script>
+</body>
+</html>
