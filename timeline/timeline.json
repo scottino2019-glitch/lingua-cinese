@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "La Gazzetta del Panda",
+    "subtitle": "Notizie, cultura, vocaboli e grammatica cinese.",
+    "updatedAt": "2026-12-25"
+  },
+  "entries": [
+    {
+      "id": "natale-2026",
+      "date": "2026-12-25",
+      "category": "Notizie",
+      "title": "圣诞快乐！",
+      "summary": "Shèngdàn kuàilè! — Buon Natale!",
+      "detail": "愿你平安喜乐，万事顺意。\nYuàn nǐ píng'ān xǐlè, wànshì shùnyì.\nTi auguro pace e gioia, e che tutto vada come desideri.",
+      "noteLabel": "Frase delle feste"
+    },
+    {
+      "id": "pingan-ye",
+      "date": "2026-12-24",
+      "category": "Cultura",
+      "title": "平安夜 e la mela della pace",
+      "summary": "Píng'ān Yè — La Vigilia di Natale in Cina si chiama Notte della Pace.",
+      "detail": "平安 píng'ān vuol dire pace e tranquillità. Per questo la mela regalata alla Vigilia è 平安果 píng'ānguǒ, la mela della pace: 苹果 píngguǒ, mela, suona come «pace».",
+      "noteLabel": "Tradizione"
+    },
+    {
+      "id": "dongzhi-2026",
+      "date": "2026-12-21",
+      "category": "Cultura",
+      "title": "Dongzhi 冬至: jiaozi al nord, tangyuan al sud",
+      "summary": "Dōngzhì — Il solstizio d'inverno, la festa della famiglia riunita.",
+      "detail": "Al nord si mangiano i 饺子 jiǎozi, ravioli caldi contro il freddo. Al sud i 汤圆 tāngyuán, palline dolci di riso che simboleggiano la famiglia unita e rotonda.",
+      "noteLabel": "Tradizione"
+    },
+    {
+      "id": "vocabolo-pingan",
+      "date": "2026-12-24",
+      "category": "Vocaboli",
+      "title": "平安 píng'ān",
+      "summary": "Pace, tranquillità, stare bene e al sicuro.",
+      "detail": "平安夜 Píng'ān Yè, Vigilia di Natale.\n平安果 píng'ānguǒ, mela della pace.\n祝你平安！Zhù nǐ píng'ān! Ti auguro pace e serenità!",
+      "noteLabel": "Vocabolo delle feste"
+    }
+  ]
+}
