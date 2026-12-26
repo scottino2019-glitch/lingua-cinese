@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Inizia pratica — Esercizio di ascolto HSK 1</title>
+    <style>
+      * { box-sizing: border-box; }
+
+      :root {
+        --fondo: #c9e0f2;
+        --fondo-2: #dcecf8;
+        --crema: #fff6e0;
+        --crema-2: #fdf0d2;
+        --blu: #1d4e79;
+        --blu-scuro: #163a5c;
+        --arancione: #dd741f;
+        --arancione-scuro: #b95a12;
+        --testo: #26394d;
+        --verde: #2e7d4f;
+        --verde-fondo: #dff0e2;
+        --rosso: #b23a2e;
+        --rosso-fondo: #fbe3dd;
+        --bordo: #b9d2e6;
+      }
+
+      html { font-size: 19px; }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        color: var(--testo);
+        background: linear-gradient(180deg, var(--fondo-2), var(--fondo));
+        min-height: 100vh;
+        padding: 1rem 0.9rem calc(2.2rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      main { max-width: 760px; margin: 0 auto; }
+
+      .testata {
+        background: var(--crema);
+        border: 2px solid var(--bordo);
+        border-radius: 22px;
+        padding: 1.3rem 1.2rem 1.15rem;
+        box-shadow: 0 8px 22px rgba(29, 78, 121, 0.16);
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 0.55rem;
+        font-size: 1.65rem;
+        line-height: 1.25;
+        color: var(--blu-scuro);
+      }
+
+      .istruzioni {
+        margin: 0 auto;
+        max-width: 34em;
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      .istruzioni strong { color: var(--blu); }
+
+      .barra {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem 1rem;
+        margin-top: 1rem;
+      }
+
+      .punteggio {
+        background: var(--blu);
+        color: #fdf6e3;
+        font-weight: 700;
+        font-size: 1.05rem;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+      }
+
+      .avanzamento { font-weight: 600; color: var(--blu); }
+
+      .progresso {
+        height: 14px;
+        background: #e4eef7;
+        border: 1px solid var(--bordo);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 0.85rem;
+      }
+
+      .progresso > div {
+        height: 100%;
+        width: 0%;
+        background: var(--arancione);
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      .domanda {
+        background: var(--crema);
+        border: 2px solid var(--bordo);
+        border-radius: 22px;
+        padding: 1.2rem 1.1rem 1.25rem;
+        margin-top: 1.1rem;
+        box-shadow: 0 8px 22px rgba(29, 78, 121, 0.13);
+      }
+
+      .domanda h2 {
+        margin: 0 0 0.9rem;
+        font-size: 1.2rem;
+        color: var(--blu-scuro);
+      }
+
+      .domanda h2 .tema { color: var(--arancione-scuro); }
+
+      .ascolta {
+        display: block;
+        width: 100%;
+        min-height: 60px;
+        font: inherit;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fdf6e3;
+        background: var(--arancione);
+        border: none;
+        border-radius: 16px;
+        padding: 0.8rem 1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 0 var(--arancione-scuro);
+      }
+
+      .ascolta:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--arancione-scuro); }
+      .ascolta:focus-visible, .opzione:focus-visible, .ricomincia:focus-visible {
+        outline: 3px solid var(--blu);
+        outline-offset: 2px;
+      }
+
+      .riprova {
+        margin: 0.55rem 0 0;
+        text-align: center;
+        font-size: 0.92rem;
+        color: var(--blu);
+      }
+
+      .opzioni {
+        display: grid;
+        gap: 0.65rem;
+        margin-top: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .opzioni { grid-template-columns: 1fr 1fr; }
+      }
+
+      .opzione {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        width: 100%;
+        min-height: 58px;
+        font: inherit;
+        font-size: 1.08rem;
+        line-height: 1.35;
+        text-align: left;
+        color: var(--testo);
+        background: #fdfaf0;
+        border: 2px solid var(--bordo);
+        border-radius: 16px;
+        padding: 0.7rem 0.9rem;
+        cursor: pointer;
+      }
+
+      .opzione .lettera {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--blu);
+        color: #fdf6e3;
+        font-weight: 700;
+      }
+
+      .opzione:not(:disabled):hover { border-color: var(--arancione); background: var(--crema-2); }
+      .opzione:disabled { cursor: default; opacity: 0.85; }
+
+      .opzione.giusta, .opzione.giusta:disabled {
+        background: var(--verde-fondo);
+        border-color: var(--verde);
+        opacity: 1;
+        font-weight: 700;
+      }
+      .opzione.giusta .lettera { background: var(--verde); }
+
+      .opzione.sbagliata, .opzione.sbagliata:disabled {
+        background: #f6cfc6;
+        border-color: var(--rosso);
+        color: #7c271c;
+        opacity: 1;
+        font-weight: 700;
+      }
+      .opzione.sbagliata .lettera { background: var(--rosso); }
+
+      .esito {
+        margin: 1rem 0 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+        display: none;
+      }
+      .esito.ok { color: var(--verde); display: block; }
+      .esito.no { color: var(--rosso); display: block; }
+
+      .soluzione {
+        display: none;
+        margin-top: 0.9rem;
+        background: #eef5fc;
+        border: 2px dashed var(--blu);
+        border-radius: 16px;
+        padding: 0.9rem 1rem 1rem;
+      }
+      .soluzione.visibile { display: block; }
+
+      .soluzione .parte { margin-top: 0.75rem; }
+      .soluzione .parte:first-child { margin-top: 0; }
+
+      .soluzione .etichetta {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--arancione-scuro);
+        margin-bottom: 0.15rem;
+      }
+
+      .soluzione .hanzi {
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 1.9rem;
+        line-height: 1.35;
+        color: var(--blu-scuro);
+      }
+
+      .soluzione .pinyin { font-size: 1.2rem; color: var(--blu); }
+      .soluzione .italiano { font-size: 1.15rem; font-weight: 600; }
+
+      .soluzione .nota {
+        margin: 0.85rem 0 0;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--bordo);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .soluzione .nota .hanzi-piccolo {
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 1.15rem;
+        color: var(--blu-scuro);
+        font-weight: 700;
+      }
+
+      .finale {
+        display: none;
+        background: var(--blu);
+        color: #fdf6e3;
+        border-radius: 22px;
+        padding: 1.4rem 1.2rem;
+        margin-top: 1.2rem;
+        text-align: center;
+        box-shadow: 0 8px 22px rgba(29, 78, 121, 0.25);
+      }
+      .finale.visibile { display: block; }
+
+      .finale .voto { font-size: 2rem; font-weight: 800; margin: 0; }
+      .finale .messaggio { font-size: 1.15rem; line-height: 1.5; margin: 0.5rem auto 0; max-width: 30em; }
+
+      .ricomincia {
+        display: inline-block;
+        min-height: 56px;
+        margin-top: 1.1rem;
+        font: inherit;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--blu-scuro);
+        background: var(--crema);
+        border: none;
+        border-radius: 16px;
+        padding: 0.75rem 1.8rem;
+        cursor: pointer;
+        box-shadow: 0 4px 0 rgba(22, 58, 92, 0.45);
+      }
+      .ricomincia:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(22, 58, 92, 0.45); }
+
+      .ricomincia-sotto { text-align: center; margin-top: 1.3rem; }
+      .ricomincia-sotto .ricomincia {
+        background: var(--blu);
+        color: #fdf6e3;
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="testata">
+        <h1>🎧 Inizia pratica — Esercizio di ascolto HSK 1</h1>
+        <p class="istruzioni">
+          <strong>Ascolta la frase senza leggere</strong>, poi scegli il significato giusto in italiano.
+          Puoi riascoltare quante volte vuoi. Dopo la risposta trovi la soluzione a parti divise:
+          <strong>ideogrammi</strong>, <strong>pinyin</strong> e <strong>italiano</strong> separati.
+        </p>
+        <div class="barra">
+          <span class="punteggio" id="punteggio">Punteggio: 0 / 5</span>
+          <span class="avanzamento" id="avanzamento">Risposte: 0 di 5</span>
+        </div>
+        <div class="progresso" aria-hidden="true"><div id="progresso-barra"></div></div>
+      </header>
+
+      <div id="domande"></div>
+
+      <section class="finale" id="finale" aria-live="polite">
+        <p class="voto" id="voto-finale"></p>
+        <p class="messaggio" id="messaggio-finale"></p>
+        <button type="button" class="ricomincia" id="ricomincia-finale">↻ Ricomincia l'esercizio</button>
+      </section>
+
+      <div class="ricomincia-sotto">
+        <button type="button" class="ricomincia" id="ricomincia-sotto">↻ Ricomincia</button>
+      </div>
+    </main>
+
+    <script>
+      var DOMANDE = [
+        {
+          tema: "Saluto",
+          hanzi: "你好！很高兴认识你。",
+          pinyin: "Nǐ hǎo! Hěn gāoxìng rènshi nǐ.",
+          italiano: "Ciao! Molto piacere di conoscerti.",
+          opzioni: [
+            "Grazie per il tuo aiuto!",
+            "Ciao! Molto piacere di conoscerti.",
+            "Come stai oggi?",
+            "Mi dia una tazza di tè caldo, per favore."
+          ],
+          corretta: 1,
+          nota: null
+        },
+        {
+          tema: "Come stai?",
+          hanzi: "你今天怎么样？",
+          pinyin: "Nǐ jīntiān zěnmeyàng?",
+          italiano: "Come stai oggi?",
+          opzioni: [
+            "Di che nazionalità sei?",
+            "Grazie per il tuo aiuto!",
+            "Come stai oggi?",
+            "Ciao! Molto piacere di conoscerti."
+          ],
+          corretta: 2,
+          nota: "<span class=\"hanzi-piccolo\">今天</span> = oggi"
+        },
+        {
+          tema: "Provenienza",
+          hanzi: "你是哪国人？",
+          pinyin: "Nǐ shì nǎ guó rén?",
+          italiano: "Di che nazionalità sei?",
+          opzioni: [
+            "Mi dia una tazza di tè caldo, per favore.",
+            "Di che nazionalità sei?",
+            "Come stai oggi?",
+            "Grazie per il tuo aiuto!"
+          ],
+          corretta: 1,
+          nota: "<span class=\"hanzi-piccolo\">哪国人</span> = di quale Paese"
+        },
+        {
+          tema: "Al ristorante",
+          hanzi: "请给我一杯热茶。",
+          pinyin: "Qǐng gěi wǒ yì bēi rè chá.",
+          italiano: "Mi dia una tazza di tè caldo, per favore.",
+          opzioni: [
+            "Ciao! Molto piacere di conoscerti.",
+            "Come stai oggi?",
+            "Grazie per il tuo aiuto!",
+            "Mi dia una tazza di tè caldo, per favore."
+          ],
+          corretta: 3,
+          nota: "<span class=\"hanzi-piccolo\">一杯</span> = una tazza · <span class=\"hanzi-piccolo\">热茶</span> = tè caldo"
+        },
+        {
+          tema: "Ringraziare",
+          hanzi: "谢谢你的帮助！",
+          pinyin: "Xièxie nǐ de bāngzhù!",
+          italiano: "Grazie per il tuo aiuto!",
+          opzioni: [
+            "Grazie per il tuo aiuto!",
+            "Di che nazionalità sei?",
+            "Mi dia una tazza di tè caldo, per favore.",
+            "Come stai oggi?"
+          ],
+          corretta: 0,
+          nota: "<span class=\"hanzi-piccolo\">帮助</span> = aiuto"
+        }
+      ];
+
+      var LETTERE = ["A", "B", "C", "D"];
+      var punteggio = 0;
+      var risposteDate = 0;
+
+      var contenitore = document.getElementById("domande");
+      var elPunteggio = document.getElementById("punteggio");
+      var elAvanzamento = document.getElementById("avanzamento");
+      var elBarra = document.getElementById("progresso-barra");
+      var elFinale = document.getElementById("finale");
+      var elVoto = document.getElementById("voto-finale");
+      var elMessaggio = document.getElementById("messaggio-finale");
+
+      function parla(testo) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var frase = new SpeechSynthesisUtterance(testo);
+        frase.lang = "zh-CN";
+        frase.rate = 0.85;
+        var voci = window.speechSynthesis.getVoices();
+        for (var i = 0; i < voci.length; i++) {
+          if (voci[i].lang && voci[i].lang.toLowerCase().indexOf("zh") === 0) {
+            frase.voice = voci[i];
+            break;
+          }
+        }
+        window.speechSynthesis.speak(frase);
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = function () {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      function aggiornaBarra() {
+        elPunteggio.textContent = "Punteggio: " + punteggio + " / " + DOMANDE.length;
+        elAvanzamento.textContent = "Risposte: " + risposteDate + " di " + DOMANDE.length;
+        elBarra.style.width = (risposteDate / DOMANDE.length * 100) + "%";
+      }
+
+      function mostraFinale() {
+        elVoto.textContent = "Hai finito! Punteggio: " + punteggio + " / " + DOMANDE.length;
+        var messaggi = {
+          5: "Perfetto, tutte giuste! Il tuo orecchio HSK 1 è in gran forma. 🎉",
+          4: "Ottimo lavoro, quasi perfetto! Riascolta la frase mancata e riprova.",
+          3: "Bene! Rileggi le soluzioni a parti divise e riprova per fare ancora meglio.",
+          2: "Buon inizio! Riascolta le frasi con calma, una alla volta, e riprova.",
+          1: "Non mollare: riascolta ogni frase più volte e guarda le soluzioni, poi riprova.",
+          0: "Coraggio, è solo l'inizio! Riascolta con calma, leggi le soluzioni e riprova."
+        };
+        elMessaggio.textContent = messaggi[punteggio];
+        elFinale.className = "finale visibile";
+        elFinale.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function creaDomanda(domanda, indice) {
+        var carta = document.createElement("section");
+        carta.className = "domanda";
+
+        var titolo = document.createElement("h2");
+        titolo.innerHTML = "Domanda " + (indice + 1) + " di " + DOMANDE.length +
+          " · <span class=\"tema\"></span>";
+        titolo.querySelector(".tema").textContent = domanda.tema;
+        carta.appendChild(titolo);
+
+        var btnAscolta = document.createElement("button");
+        btnAscolta.type = "button";
+        btnAscolta.className = "ascolta";
+        btnAscolta.textContent = "🔊 Ascolta la frase";
+        btnAscolta.addEventListener("click", function () { parla(domanda.hanzi); });
+        carta.appendChild(btnAscolta);
+
+        var riprova = document.createElement("p");
+        riprova.className = "riprova";
+        riprova.textContent = "Puoi premere il pulsante e riascoltare quante volte vuoi.";
+        carta.appendChild(riprova);
+
+        var opzioniBox = document.createElement("div");
+        opzioniBox.className = "opzioni";
+        carta.appendChild(opzioniBox);
+
+        var esito = document.createElement("p");
+        esito.className = "esito";
+        esito.setAttribute("aria-live", "polite");
+        carta.appendChild(esito);
+
+        var soluzione = document.createElement("div");
+        soluzione.className = "soluzione";
+        soluzione.innerHTML =
+          "<div class=\"parte\"><span class=\"etichetta\">Ideogrammi</span>" +
+          "<span class=\"hanzi\"></span></div>" +
+          "<div class=\"parte\"><span class=\"etichetta\">Pinyin</span>" +
+          "<span class=\"pinyin\"></span></div>" +
+          "<div class=\"parte\"><span class=\"etichetta\">Italiano</span>" +
+          "<span class=\"italiano\"></span></div>" +
+          (domanda.nota ? "<p class=\"nota\">💡 " + domanda.nota + "</p>" : "");
+        soluzione.querySelector(".hanzi").textContent = domanda.hanzi;
+        soluzione.querySelector(".pinyin").textContent = domanda.pinyin;
+        soluzione.querySelector(".italiano").textContent = domanda.italiano;
+        carta.appendChild(soluzione);
+
+        var bottoni = [];
+        domanda.opzioni.forEach(function (testo, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opzione";
+          var lettera = document.createElement("span");
+          lettera.className = "lettera";
+          lettera.textContent = LETTERE[i];
+          var span = document.createElement("span");
+          span.textContent = testo;
+          btn.appendChild(lettera);
+          btn.appendChild(span);
+          btn.addEventListener("click", function () {
+            bottoni.forEach(function (b) { b.disabled = true; });
+            bottoni[domanda.corretta].classList.add("giusta");
+            if (i === domanda.corretta) {
+              punteggio++;
+              esito.textContent = "✅ Giusto! Ottimo ascolto.";
+              esito.className = "esito ok";
+            } else {
+              btn.classList.add("sbagliata");
+              esito.textContent = "❌ Non è questa. La risposta giusta è la " +
+                LETTERE[domanda.corretta] + ", evidenziata in verde.";
+              esito.className = "esito no";
+            }
+            soluzione.classList.add("visibile");
+            risposteDate++;
+            aggiornaBarra();
+            if (risposteDate === DOMANDE.length) mostraFinale();
+          });
+          bottoni.push(btn);
+          opzioniBox.appendChild(btn);
+        });
+
+        return carta;
+      }
+
+      function ricomincia() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        punteggio = 0;
+        risposteDate = 0;
+        elFinale.className = "finale";
+        contenitore.innerHTML = "";
+        DOMANDE.forEach(function (domanda, indice) {
+          contenitore.appendChild(creaDomanda(domanda, indice));
+        });
+        aggiornaBarra();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("ricomincia-finale").addEventListener("click", ricomincia);
+      document.getElementById("ricomincia-sotto").addEventListener("click", ricomincia);
+
+      ricomincia();
+      window.scrollTo(0, 0);
+    </script>
+  </body>
+</html>
