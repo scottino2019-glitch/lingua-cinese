@@ -31,6 +31,17 @@
       "image": "https://i.ytimg.com/vi/fOCKA8iewIs/maxresdefault.jpg",
       "imageCaption": "Mike in Cina: lezione intorno al video"
     },
+      {
+      "id": "Hanzi Studio",
+      "date": "2026-12-26",
+      "category": "Gramatica",
+      "title": "Cinese Hub",
+      "detail": "Un percorso modulare tra hanzi, pinyin con toni, dialoghi quotidiani e note culturali della Cina.",
+      "link": "https://lingua-cinese.vercel.app/hanzi%20studio/hanzi-studio.html",
+      "linkLabel": "Apri Cinese Hub",
+      "image": "https://vabbeiovado.com/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-15-at-17.03.39-819x1024.jpg",
+      "imageCaption": "Pechino"
+    },
     {
       "id": "natale-2026",
       "date": "2026-12-25",
