@@ -2,9 +2,35 @@
   "meta": {
     "title": "La Gazzetta del Panda",
     "subtitle": "Notizie, cultura, vocaboli e grammatica cinese.",
-    "updatedAt": "2026-12-25"
+    "updatedAt": "2026-12-26"
   },
   "entries": [
+    {
+      "id": "cronaca-quotidiana",
+      "date": "2026-12-26",
+      "category": "Da visitare",
+      "title": "📰 Cronaca Quotidiana 中国史书",
+      "summary": "Zhōngguó shǐshū — Il giornale con le notizie e i racconti dalla Cina.",
+      "detail": "新闻\nxīnwén\nNotizie.\n\nEntra a leggere le cronache e le storie della Cina.",
+      "noteLabel": "Il giornale",
+      "link": "https://cronaca-quotidiana.netlify.app/",
+      "linkLabel": "Apri Cronaca Quotidiana",
+      "image": "https://images.toutiaosg.com/storage/jp/fd07e8c594990becf1245d433cc4b622.jpeg",
+      "imageCaption": "Lanterne rosse alla Città Proibita"
+    },
+    {
+      "id": "linguascope",
+      "date": "2026-12-26",
+      "category": "Da visitare",
+      "title": "🎬 LinguaScope Studio",
+      "summary": "Le lezioni intorno a un video: trascrizione, vocaboli, grammatica ed esercizi.",
+      "detail": "看视频，学中文。\nKàn shìpín, xué Zhōngwén.\nGuarda il video e impara il cinese.",
+      "noteLabel": "Lezioni video",
+      "link": "https://linguascope-studio.vercel.app/",
+      "linkLabel": "Apri LinguaScope",
+      "image": "https://i.ytimg.com/vi/fOCKA8iewIs/maxresdefault.jpg",
+      "imageCaption": "Imparare il cinese con i video"
+    },
     {
       "id": "natale-2026",
       "date": "2026-12-25",
