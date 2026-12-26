@@ -855,13 +855,14 @@
     .tab-btn{border-radius:999px;border:2px solid #173f5f;background:#fff8ec;color:#173f5f;font-size:17px}
     .tab-btn.active{background:#b03a2e;border-color:#b03a2e;color:#fff}
     .search-input{background:#fff8ec;border:2px solid #8a6d3b;border-radius:999px;padding:10px 16px}
-    /* Timeline originale: card in sequenza, scorrevoli dentro la loro area */
-    #timeline-container{max-height:78vh;overflow-y:auto;scroll-snap-type:y proximity;-webkit-overflow-scrolling:touch;padding:4px 6px 4px 2px;scrollbar-width:thin}
+    /* Timeline: card in sequenza nella pagina, scorrimento normale su e giu */
+    html,body{height:auto;overflow-y:visible;overscroll-behavior:auto}
+    #timeline-container{height:auto;max-height:none;overflow:visible;scroll-snap-type:none;padding:4px 6px 4px 2px}
     .month-group{margin-bottom:28px}
     .month-header{background:#173f5f;border:0;border-radius:12px;padding:12px 20px;margin-bottom:20px}
     .month-title{color:#fbf3df;font-size:30px}
     .month-count{color:#f4a261;font-family:var(--font-serif);font-style:italic;font-size:16px}
-    .timeline-row{background:transparent;border:0;border-radius:0;padding:0;margin:0;grid-template-columns:96px 30px 1fr;column-gap:16px;scroll-snap-align:start}
+    .timeline-row{background:transparent;border:0;border-radius:0;padding:0;margin:0;grid-template-columns:96px 30px 1fr;column-gap:16px;scroll-snap-align:none}
     .date-box{background:#fbf3df;border:2px solid #b03a2e;border-radius:12px;padding:12px 8px;text-align:center}
     .date-day{font-family:var(--font-serif);font-size:34px;color:#b03a2e}
     .date-month{text-transform:uppercase;letter-spacing:.12em;color:#173f5f}
@@ -884,7 +885,7 @@
     .btn-link{border-radius:999px}
     .entry-figure img{border:0;border-radius:10px;box-shadow:0 8px 22px rgba(23,63,95,.25)}
     @media(max-width:700px){
-      #timeline-container{max-height:74vh}
+      #timeline-container{height:auto;max-height:none;overflow:visible}
       .timeline-row{grid-template-columns:22px 1fr;column-gap:12px}
       .card-body{padding:18px}
       .entry-summary{font-size:18px}
