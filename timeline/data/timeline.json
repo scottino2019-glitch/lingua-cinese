@@ -22,14 +22,14 @@
       "id": "linguascope",
       "date": "2026-12-26",
       "category": "Da visitare",
-      "title": "🎬 LinguaScope Studio",
+      "title": "🎬 Mike in Cina 2 — LinguaScope",
       "summary": "Le lezioni intorno a un video: trascrizione, vocaboli, grammatica ed esercizi.",
       "detail": "看视频，学中文。\nKàn shìpín, xué Zhōngwén.\nGuarda il video e impara il cinese.",
       "noteLabel": "Lezioni video",
-      "link": "https://linguascope-studio.vercel.app/",
-      "linkLabel": "Apri LinguaScope",
+      "link": "https://lingua-cinese.vercel.app/frame/mike-cina2.html",
+      "linkLabel": "Apri la lezione Mike in Cina 2",
       "image": "https://i.ytimg.com/vi/fOCKA8iewIs/maxresdefault.jpg",
-      "imageCaption": "Imparare il cinese con i video"
+      "imageCaption": "Mike in Cina: lezione intorno al video"
     },
     {
       "id": "natale-2026",
