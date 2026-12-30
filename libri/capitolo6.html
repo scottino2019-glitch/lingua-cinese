@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lettura Cinese - Zhan Tianyou e la curva a forma di “persona”</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url(https://fonts.googleapis.com/css?family=Crimson+Text:400,700,900,400italic,700italic,900italic|Playfair+Display:400,700,900,400italic,700italic,900italic|Rock+Salt:400);
+
+        *, :before, :after { box-sizing: border-box; }
+
+        body {
+            background-color: #1d1f20;
+            color: #e5e5e5;
+            font: 16px/1.25 'Crimson Text', sans-serif;
+            margin: 0;
+        }
+
+        #wrapper {
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 80em;
+        }
+
+        #container {
+            float: left;
+            padding: 1em;
+            width: 100%;
+        }
+
+        /*** OPEN BOOK ***/
+        .open-book {
+            background: #fff;
+            box-shadow: rgba(0,0,0,0.5) 0 1em 3em;
+            color: #000;
+            padding: 2em;
+        }
+
+        .open-book * { position: relative; }
+
+        .open-book *::-moz-selection { background: rgba(222,255,0,0.75); }
+        .open-book *::selection { background: rgba(222,255,0,0.75); }
+
+        .open-book header { padding-bottom: 1em; }
+        .open-book header *, .open-book footer * {
+            font: 700 1em/1.25 'Playfair Display', sans-serif;
+            letter-spacing: 0.125em;
+            margin: 0;
+        }
+
+        .open-book header * { font-size: 0.75em; text-transform: uppercase; }
+        .open-book footer { padding-top: 1em; }
+        
+        .open-book footer #page-numbers {
+            display: none;
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .open-book footer #page-numbers > li:last-child { text-align: right; }
+
+        .open-book .chapter-title {
+            font: 700 7vw/1.25 'Playfair Display', sans-serif;
+            letter-spacing: 0.125em;
+            margin: 0 0 1em 0;
+            padding: 1em 0;
+            position: relative;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .open-book article { line-height: 1.5; }
+        .open-book article *:not(.chapter-title):not(hr):not(dl) {
+            margin: 0 auto;
+            max-width: 32em; /* Leggermente allargato per accomodare meglio il testo cinese inline-block */
+        }
+
+        /* Modifica per permettere ai tuoi <span> di non sovrascrivere l'indentazione */
+        .open-book article p { text-indent: 2em; margin-bottom: 1em;}
+
+        .open-book .chapter-title + div:first-of-type { text-indent: 0; }
+        
+        @media only screen and ( min-width: 50em ) {
+            .open-book {
+                margin: 1em;
+                position: relative;
+            }
+
+            .open-book:before {
+                background-color: #8B4513;
+                border-radius: 0.25em;
+                bottom: -1em;
+                content: '';
+                left: -1em;
+                position: absolute;
+                right: -1em;
+                top: -1em;
+                z-index: -1;
+            }
+
+            .open-book:after {
+                background: linear-gradient(to right, transparent 0%,rgba(0,0,0,0.2) 46%,rgba(0,0,0,0.5) 49%,rgba(0,0,0,0.6) 50%,rgba(0,0,0,0.5) 51%,rgba(0,0,0,0.2) 52%,transparent 100%);
+                bottom: -1em;
+                content: '';
+                left: 50%;
+                position: absolute;
+                top: -1em;
+                transform: translate(-50%,0);
+                width: 4em;
+                z-index: 1;
+            }
+
+            .open-book > * {
+                column-count: 2;
+                column-gap: 6em;
+                position: relative;
+                z-index: 1;
+            }
+
+            .open-book header:before, .open-book header:after,
+            .open-book footer:before, .open-book footer:after {
+                background: #fff;
+                border-radius: 25%;
+                content: '';
+                height: 2em;
+                position: absolute;
+                z-index: -1;
+                width: calc(50% + 2em);
+            }
+
+            .open-book header:before, .open-book footer:before, .open-book footer:after { border-top-left-radius: 0; }
+            .open-book header:after, .open-book footer:before, .open-book footer:after { border-top-right-radius: 0; }
+            .open-book header:before, .open-book header:after, .open-book footer:after { border-bottom-right-radius: 0; }
+            .open-book header:before, .open-book header:after, .open-book footer:before { border-bottom-left-radius: 0; }
+
+            .open-book header:before, .open-book header:after { top: -2.65em; }
+            .open-book header:before, .open-book footer:before { right: 50%; }
+            .open-book header:before { transform: rotate(-2deg); }
+            .open-book header:after, .open-book footer:after { left: 50%; }
+            .open-book header:after { transform: rotate(2deg); }
+            .open-book footer:before, .open-book footer:after { bottom: -2.65em; }
+            .open-book footer:before { transform: rotate(2deg); }
+            .open-book footer:after { transform: rotate(-2deg); }
+
+            .open-book header > *:last-child, .open-book footer > *:last-child { text-align: right; }
+            .open-book footer #page-numbers { display: block; }
+            .open-book .chapter-title { font-size: 3em; }
+            .open-book article p { text-indent: 3em; }
+        }
+
+        /* Menu */
+        .menu-toggle {
+            position: fixed;
+            top: 2em;
+            left: 2em;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .menu-toggle .bar {
+            width: 30px;
+            height: 3px;
+            background-color: #e5e5e5;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.is-active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .menu-toggle.is-active .bar:nth-child(2) { opacity: 0; }
+        .menu-toggle.is-active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        .vertical-menu {
+            position: fixed;
+            top: 4.5em;
+            left: 2em;
+            background-color: #1d1f20;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.25em;
+            box-shadow: rgba(0,0,0,0.5) 0 1em 3em;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease-in-out;
+            z-index: 999;
+        }
+
+        .vertical-menu.open { max-height: 400px; }
+        .vertical-menu ul { list-style: none; margin: 0; padding: 0; }
+        .vertical-menu li { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .vertical-menu li:last-child { border-bottom: none; }
+        
+        .vertical-menu a {
+            display: block;
+            padding: 1em 2em;
+            color: #e5e5e5;
+            text-decoration: none;
+            font-family: 'Playfair Display', sans-serif;
+            font-size: 1.1em;
+            transition: background 0.2s;
+        }
+
+        .vertical-menu a:hover, .vertical-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Pinyin (Ruby) e Interattività */
+        ruby { 
+            ruby-align: center; 
+            margin-right: 2px; 
+            cursor: pointer;
+            padding: 0 2px;
+            border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        
+        /* Effetto hover per evidenziare la parola che si sta leggendo */
+        ruby:hover {
+            background-color: rgba(79, 70, 229, 0.1); /* indigo-100 */
+            color: #4f46e5; /* indigo-600 */
+        }
+        
+        rt { 
+            font-size: 0.65em; 
+            color: #6B7280; 
+            padding-bottom: 2px; 
+            transition: color 0.2s;
+        }
+        
+        ruby:hover rt {
+            color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Toggle -->
+    <div class="menu-toggle" id="menu-toggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <nav class="vertical-menu" id="vertical-menu">
+        <ul>
+            <li><a href="libriaudio.html">Capitolo 1</a></li>
+            <li><a href="capitolo2.html">Capitolo 2</a></li>
+            <li><a href="capitolo3.html">Capitolo 3</a></li>
+            <li><a href="capitolo4.html">Capitolo 4</a></li>
+            <li><a href="capitolo5.html">Capitolo 5</a></li>
+            <li><a href="capitolo6.html" class="active">Capitolo 6</a></li>
+        </ul>
+    </nav>
+
+    <div id="wrapper">
+        <div id="container">
+            <section class="open-book">
+                <header>
+                    <h1>第六章</h1>
+                    <p style="text-align:center;font-family:'Playfair Display',serif;">詹天佑和人字弯<br><span>Zhan Tianyou e la curva a forma di “persona”</span></p>
+                    <div class="max-w-3xl mx-auto bg-white p-4 rounded-xl shadow-lg mt-4 text-center">
+                        <!-- Audio Player UI (rimosso src iniziale per gestire la playlist) -->
+                        <audio id="audio-lettura"></audio>
+                        
+                        <div class="flex justify-center gap-4 mb-4">
+                            <!-- Il bottone parte disabilitato finché non si seleziona una traccia -->
+                            <button id="btn-ascolta" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 rounded-full transition duration-300 opacity-50 cursor-not-allowed" disabled>
+                                ▶ Scegli una parte
+                            </button>
+                            <button id="btn-rallenta" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-full transition duration-300" title="Cambia velocità">
+                                🐢 1.0x
+                            </button>
+                        </div>
+                        <div class="border-t pt-3">
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2 font-semibold">Seleziona la parte da ascoltare:</p>
+                            <div class="flex flex-wrap justify-center gap-2" id="playlist-audio">
+                                <button data-src="libriaudio/storia6-1.mp3" class="btn-traccia bg-gray-100 hover:bg-indigo-100 text-gray-700 text-sm font-medium py-1.5 px-3 rounded-lg transition">Parte 1</button>
+                                <button data-src="libriaudio/storia6-2.mp3" class="btn-traccia bg-gray-100 hover:bg-indigo-100 text-gray-700 text-sm font-medium py-1.5 px-3 rounded-lg transition">Parte 2</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                
+                <article>
+                    <h1 class="text-3xl font-bold text-center mb-6 text-indigo-900 chapter-title">詹天佑和人字弯<br><span style="font-size:.55em;">Zhān Tiānyòu hé rén zì wān</span><br><span style="font-size:.5em;">Zhan Tianyou e la curva a forma di “persona”</span></h1>
+                    <section class="parte-storia" id="parte-1" style="margin-bottom:2em;">
+                        <h3 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-sm">Parte 1</h3>
+                        <h4 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-xs">Ideogrammi</h4>
+                        <p lang="zh-CN" style="font-size:1.35em;line-height:1.9;">一百多年前，中国工程师詹天佑要修一条铁路。可是，铁路前面有一座很高的大山。火车太重，直接上山很危险，也很难。怎么办呢？</p>
+                        <p lang="zh-CN" style="font-size:1.35em;line-height:1.9;">晚上，詹天佑坐在桌子前面，看着图纸想办法。他想了很久，忽然画出一条特别的线。这条线像汉字“人”，所以人们叫它“人字弯”。</p>
+                        <p lang="zh-CN" style="font-size:1.35em;line-height:1.9;">火车来到这里，先向前走一段路，然后慢慢向后走。向前，再向后，火车就一点一点上山了。这样走，山路没有那么陡，火车也更安全。</p>
+                        <h4 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-xs">Pinyin</h4>
+                        <p style="color:#4f46e5;line-height:1.7;">Yìbǎi duō nián qián, Zhōngguó gōngchéngshī Zhān Tiānyòu yào xiū yì tiáo tiělù. Kěshì, tiělù qiánmiàn yǒu yí zuò hěn gāo de dàshān. Huǒchē tài zhòng, zhíjiē shàngshān hěn wēixiǎn, yě hěn nán. Zěnme bàn ne?</p>
+                        <p style="color:#4f46e5;line-height:1.7;">Wǎnshang, Zhān Tiānyòu zuò zài zhuōzi qiánmiàn, kàn zhe túzhǐ xiǎng bànfǎ. Tā xiǎng le hěn jiǔ, hūrán huà chū yì tiáo tèbié de xiàn. Zhè tiáo xiàn xiàng Hànzì “rén”, suǒyǐ rénmen jiào tā “rén zì wān”.</p>
+                        <p style="color:#4f46e5;line-height:1.7;">Huǒchē lái dào zhèlǐ, xiān xiàng qián zǒu yí duàn lù, ránhòu mànman xiàng hòu zǒu. Xiàng qián, zài xiàng hòu, huǒchē jiù yìdiǎn yìdiǎn shàngshān le. Zhèyàng zǒu, shānlù méiyǒu nàme dǒu, huǒchē yě gèng ānquán.</p>
+                        <h4 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-xs">Italiano</h4>
+                        <p style="line-height:1.7;">Più di cento anni fa, l’ingegnere cinese Zhan Tianyou doveva costruire una ferrovia. Ma davanti alla ferrovia c’era una montagna molto alta. Il treno era troppo pesante: salire dritto sulla montagna era pericoloso e molto difficile. Che cosa poteva fare?</p>
+                        <p style="line-height:1.7;">La sera, Zhan Tianyou si sedette alla scrivania e guardò il progetto, cercando una soluzione. Pensò a lungo, poi all’improvviso disegnò una linea speciale. Questa linea assomigliava al carattere cinese “persona”, perciò la gente la chiamò “curva a forma di persona”.</p>
+                        <p style="line-height:1.7;">Quando il treno arrivava lì, prima andava avanti per un tratto, poi lentamente tornava indietro. Avanti e poi indietro: così il treno saliva sulla montagna poco alla volta. In questo modo la strada di montagna era meno ripida e il treno era più sicuro.</p>
+                    </section>
+                    <section class="parte-storia" id="parte-2" style="margin-bottom:2em;">
+                        <h3 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-sm">Parte 2</h3>
+                        <h4 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-xs">Ideogrammi</h4>
+                        <p lang="zh-CN" style="font-size:1.35em;line-height:1.9;">工人们看见图纸，都很吃惊。他们笑着说：“这个办法真聪明！”后来，火车第一次走上新铁路。火车慢慢上山，又慢慢下山，没有出问题。詹天佑站在旁边看着，心里很高兴。</p>
+                        <p lang="zh-CN" style="font-size:1.35em;line-height:1.9;">现在，这条铁路已经很有名了。人们坐火车经过这里，还会想起詹天佑，也会想起图纸上那道特别的人字弯。</p>
+                        <h4 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-xs">Pinyin</h4>
+                        <p style="color:#4f46e5;line-height:1.7;">Gōngrénmen kànjiàn túzhǐ, dōu hěn chījīng. Tāmen xiào zhe shuō: “Zhè ge bànfǎ zhēn cōngming!” Hòulái, huǒchē dì-yī cì zǒu shàng xīn tiělù. Huǒchē mànman shàngshān, yòu mànman xiàshān, méiyǒu chū wèntí. Zhān Tiānyòu zhàn zài pángbiān kàn zhe, xīnlǐ hěn gāoxìng.</p>
+                        <p style="color:#4f46e5;line-height:1.7;">Xiànzài, zhè tiáo tiělù yǐjīng hěn yǒumíng le. Rénmen zuò huǒchē jīngguò zhèlǐ, hái huì xiǎngqǐ Zhān Tiānyòu, yě huì xiǎngqǐ túzhǐ shàng nà dào tèbié de rén zì wān.</p>
+                        <h4 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-xs">Italiano</h4>
+                        <p style="line-height:1.7;">Gli operai videro il progetto e rimasero tutti sorpresi. Ridendo dissero: “Questa idea è davvero intelligente!” In seguito il treno percorse per la prima volta la nuova ferrovia. Salì lentamente e poi scese lentamente, senza problemi. Zhan Tianyou lo guardava da lì vicino ed era molto contento.</p>
+                        <p style="line-height:1.7;">Oggi questa ferrovia è famosa. Quando le persone passano di lì in treno, ricordano ancora Zhan Tianyou e quella speciale curva a forma di “persona” sul progetto.</p>
+                    </section>
+                                        <section style="margin-top:2em;">
+                        <h3 class="font-bold mb-2 text-indigo-900 font-sans uppercase tracking-wider text-sm">Vocaboli</h3>
+                        <ul style="line-height:1.8;">
+                        <li>工程师 gōngchéngshī — ingegnere</li>
+                        <li>铁路 tiělù — ferrovia</li>
+                        <li>大山 dàshān — grande montagna</li>
+                        <li>直接 zhíjiē — direttamente, dritto</li>
+                        <li>危险 wēixiǎn — pericoloso</li>
+                        <li>图纸 túzhǐ — progetto, disegno tecnico</li>
+                        <li>办法 bànfǎ — soluzione, modo</li>
+                        <li>忽然 hūrán — all’improvviso</li>
+                        <li>特别 tèbié — speciale</li>
+                        <li>像 xiàng — assomigliare a</li>
+                        <li>汉字 Hànzì — carattere cinese</li>
+                        <li>弯 wān — curva</li>
+                        <li>向前 xiàng qián — in avanti</li>
+                        <li>向后 xiàng hòu — indietro</li>
+                        <li>一点一点 yìdiǎn yìdiǎn — poco alla volta</li>
+                        <li>陡 dǒu — ripido</li>
+                        <li>安全 ānquán — sicuro</li>
+                        <li>工人 gōngrén — operaio</li>
+                        <li>吃惊 chījīng — sorpreso</li>
+                        <li>聪明 cōngming — intelligente</li>
+                        <li>有名 yǒumíng — famoso</li>
+                        <li>经过 jīngguò — passare per</li>
+                        <li>想起 xiǎngqǐ — ricordare, venire in mente</li>
+                        </ul>
+                    </section>
+                </article>
+
+                <footer>
+                    <ol id="page-numbers">
+                        <li>1</li>
+                        <li>2</li>
+                    </ol>
+                </footer>
+            </section>
+        </div>
+    </div>
+
+    <!-- Logica JavaScript Vanilla -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Logica Menu Hamburger ---
+            const menuToggle = document.getElementById("menu-toggle");
+            const verticalMenu = document.getElementById("vertical-menu");
+
+            menuToggle.addEventListener("click", () => {
+                menuToggle.classList.toggle("is-active");
+                verticalMenu.classList.toggle("open");
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!menuToggle.contains(e.target) && !verticalMenu.contains(e.target)) {
+                    menuToggle.classList.remove("is-active");
+                    verticalMenu.classList.remove("open");
+                }
+            });
+
+            // --- Logica Audio Player con Playlist (2 parti) ---
+            const btnAscolta = document.getElementById("btn-ascolta");
+            const btnRallenta = document.getElementById("btn-rallenta");
+            const audio = document.getElementById("audio-lettura");
+            const pulsantiTracce = document.querySelectorAll(".btn-traccia");
+
+            let tracciaSelezionata = false;
+            const speeds = [1.0, 0.75, 0.5];
+            let speedIndex = 0;
+
+            // Gestione selezione delle tracce
+            pulsantiTracce.forEach(bottone => {
+                bottone.addEventListener("click", () => {
+                    // Rimuove lo stile "attivo" da tutti i bottoni della playlist
+                    pulsantiTracce.forEach(b => b.classList.remove("bg-indigo-600", "text-white", "hover:bg-indigo-700"));
+                    pulsantiTracce.forEach(b => b.classList.add("bg-gray-100", "text-gray-700", "hover:bg-indigo-100"));
+
+                    // Attiva visivamente il bottone cliccato
+                    bottone.classList.remove("bg-gray-100", "text-gray-700", "hover:bg-indigo-100");
+                    bottone.classList.add("bg-indigo-600", "text-white", "hover:bg-indigo-700");
+
+                    // Cambia la sorgente dell'audio e avvia la riproduzione
+                    audio.src = bottone.getAttribute("data-src");
+                    
+                    // Mantieni la velocità selezionata anche sulla nuova traccia
+                    audio.playbackRate = speeds[speedIndex]; 
+                    
+                    audio.play();
+
+                    // Sblocca il pulsante principale Play/Pausa se era bloccato
+                    tracciaSelezionata = true;
+                    btnAscolta.disabled = false;
+                    btnAscolta.classList.remove("opacity-50", "cursor-not-allowed");
+                    btnAscolta.innerHTML = "⏸ Pausa";
+                });
+            });
+
+            // Play / Pausa principale
+            btnAscolta.addEventListener("click", () => {
+                if (!tracciaSelezionata) return;
+
+                if (audio.paused) {
+                    audio.play();
+                    btnAscolta.innerHTML = "⏸ Pausa";
+                } else {
+                    audio.pause();
+                    btnAscolta.innerHTML = "▶ Ascolta";
+                }
+            });
+
+            // Controllo della velocità (Tartaruga/Lumaca/Bradipo)
+            btnRallenta.addEventListener("click", () => {
+                speedIndex = (speedIndex + 1) % speeds.length;
+                let currentSpeed = speeds[speedIndex];
+
+                audio.playbackRate = currentSpeed;
+
+                let icon = "🐢";
+                if(currentSpeed === 0.75) icon = "🐌";
+                if(currentSpeed === 0.5) icon = "🦥";
+
+                btnRallenta.innerHTML = `${icon} ${currentSpeed}x`;
+            });
+
+            // Al termine dell'audio rimetti l'icona Play
+            audio.addEventListener("ended", () => {
+                btnAscolta.innerHTML = "▶ Ascolta";
+            });
+        }); // Chiude il DOMContentLoaded
+    </script>
+</body>
+</html>
