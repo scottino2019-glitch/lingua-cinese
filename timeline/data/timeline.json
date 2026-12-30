@@ -5,6 +5,19 @@
     "updatedAt": "2026-12-26"
   },
   "entries": [
+      {
+      "id": "cronaca-quotidiana",
+      "date": "2026-12-30",
+      "category": "Curiosità",
+      "title": "📰 Cronaca Quotidiana 中国史书",
+      "summary": "Zhōngguó shǐshū — Il giornale con le notizie e i racconti dalla Cina.",
+      "detail": "新闻\nxīnwén\nNotizie.\n\nEntra a leggere le cronache e le storie della Cina.",
+      "noteLabel": "Il giornale",
+      "link": "https://cronaca-quotidiana.netlify.app/",
+      "linkLabel": "Apri Cronaca Quotidiana",
+      "image": "immagini/pera.webp",
+      "imageCaption": "La pera si può portare a tavola a Capodanno?"
+    },
     {
       "id": "cronaca-quotidiana",
       "date": "2026-12-26",
