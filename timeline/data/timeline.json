@@ -2,11 +2,11 @@
   "meta": {
     "title": "La Gazzetta del Panda",
     "subtitle": "Notizie, cultura, vocaboli e grammatica cinese.",
-    "updatedAt": "2026-12-26"
+    "updatedAt": "2026-12-30"
   },
   "entries": [
       {
-      "id": "cronaca-quotidiana",
+      "id": "cronaca-quotidiana-pera-capodanno",
       "date": "2026-12-30",
       "category": "Curiosità",
       "title": "📰 Cronaca Quotidiana 中国史书",
@@ -15,7 +15,7 @@
       "noteLabel": "Il giornale",
       "link": "https://cronaca-quotidiana.netlify.app/",
       "linkLabel": "Apri Cronaca Quotidiana",
-      "image": "data/immagini/pera.webp",
+      "image": "https://lingua-cinese.vercel.app/timeline/data/immagini/pera.webp",
       "imageCaption": "La pera si può portare a tavola a Capodanno?"
     },
     {
